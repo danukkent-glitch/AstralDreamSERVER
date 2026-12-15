@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AstralDream SMP — Официальные правила</title>
+  <title>ASTRAL DREAM — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #060907;
-      --bg-card: rgba(12, 18, 14, 0.84);
-      --bg-card-hover: rgba(17, 25, 19, 0.94);
-      --neon-green: #00ff88;
-      --neon-yellow: #ffe600;
-      --neon-lime: #aaff00;
-      --text-main: #f4f9f5;
-      --text-secondary: #98afa0;
-      --danger-text: #ffe5ec;
-      --danger-accent: #ff4d6d;
-      --danger-bg: rgba(255, 77, 109, 0.11);
+      --bg-deep: #060611;
+      --bg-card: rgba(14, 15, 32, 0.84);
+      --bg-card-hover: rgba(20, 21, 44, 0.94);
+      --neon-blue: #38bdf8;
+      --neon-violet: #a855f7;
+      --neon-indigo: #6366f1;
+      --ice-glow: #e0f2fe;
+      --text-main: #f5f7ff;
+      --text-muted: #9ea6c9;
+      --danger-bg: rgba(244, 63, 94, 0.12);
+      --danger-border: #fb7185;
+      --note-bg: rgba(168, 85, 247, 0.12);
+      --note-border: #c084fc;
+      --ok-color: #38bdf8;
     }
 
     * {
@@ -34,1090 +37,1264 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 76px;
+      padding: 14px 12px 86px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
-      background-color: var(--bg-base);
+      background-color: var(--bg-deep);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Анимированный задний фон */
-    .bg-canvas {
+    /* Зацикленный сине-фиолетовый новогодний фон */
+    .bg-layer {
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, #0d1911 0%, #050806 75%);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #070714 0%, #05050e 100%);
     }
 
-    .bg-grid {
-      position: absolute;
-      inset: -40px;
-      background-image:
-        linear-gradient(rgba(0, 255, 136, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 230, 0, 0.035) 1px, transparent 1px);
-      background-size: 36px 36px;
-      animation: gridDrift 22s linear infinite;
-    }
-
-    .orb {
+    .aurora {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.34;
-      will-change: transform;
+      filter: blur(80px);
+      opacity: 0.36;
+      will-change: transform, opacity;
     }
 
-    .orb-1 {
+    .aurora-blue {
       width: 340px;
       height: 340px;
       top: -80px;
-      left: -60px;
-      background: var(--neon-green);
-      animation: floatOrbOne 14s ease-in-out infinite alternate;
+      left: -80px;
+      background: radial-gradient(circle, var(--neon-blue), transparent 72%);
+      animation: driftBlue 14s ease-in-out infinite alternate;
     }
 
-    .orb-2 {
-      width: 320px;
-      height: 320px;
-      top: 18%;
-      right: -90px;
-      background: var(--neon-yellow);
-      opacity: 0.24;
-      animation: floatOrbTwo 17s ease-in-out infinite alternate;
+    .aurora-violet {
+      width: 360px;
+      height: 360px;
+      top: 22%;
+      right: -100px;
+      background: radial-gradient(circle, var(--neon-violet), transparent 72%);
+      animation: driftViolet 17s ease-in-out infinite alternate;
     }
 
-    .orb-3 {
+    .aurora-indigo {
       width: 380px;
       height: 380px;
       bottom: -110px;
-      left: 25%;
-      background: linear-gradient(135deg, var(--neon-green), var(--neon-yellow));
-      opacity: 0.22;
-      animation: floatOrbThree 19s ease-in-out infinite alternate;
+      left: 15%;
+      background: radial-gradient(circle, var(--neon-indigo), transparent 72%);
+      animation: driftIndigo 19s ease-in-out infinite alternate;
     }
 
-    .container {
-      max-width: 780px;
+    #snowCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.78;
+    }
+
+    .app-shell {
+      max-width: 560px;
       margin: 0 auto;
       position: relative;
     }
 
     /* Шапка */
-    .hero {
+    .header-box {
       position: relative;
       text-align: center;
-      padding: 28px 20px 24px;
-      margin-bottom: 16px;
+      padding: 22px 16px 20px;
+      margin-bottom: 14px;
       border-radius: 22px;
-      background: linear-gradient(160deg, rgba(16, 25, 19, 0.92), rgba(9, 14, 11, 0.92));
-      border: 1px solid rgba(0, 255, 136, 0.26);
+      background: linear-gradient(160deg, rgba(18, 19, 42, 0.92), rgba(10, 11, 24, 0.94));
+      border: 1px solid rgba(168, 85, 247, 0.34);
       box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.6),
-        -12px 0 28px -12px rgba(0, 255, 136, 0.45),
-        12px 0 28px -12px rgba(255, 230, 0, 0.45),
-        inset 0 0 24px rgba(0, 255, 136, 0.05);
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        -8px 0 22px -10px rgba(56, 189, 248, 0.55),
+        8px 0 22px -10px rgba(168, 85, 247, 0.55),
+        inset 0 0 24px rgba(99, 102, 241, 0.08);
       overflow: hidden;
-      animation: slideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .hero::before,
-    .hero::after {
+    .header-box::before,
+    .header-box::after {
       content: '';
       position: absolute;
-      top: 16px;
-      bottom: 16px;
+      top: 14px;
+      bottom: 14px;
       width: 3px;
       border-radius: 999px;
+      animation: sideGlow 3.2s ease-in-out infinite alternate;
     }
 
-    .hero::before {
+    .header-box::before {
       left: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-green), transparent);
-      box-shadow: 0 0 14px var(--neon-green);
+      background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
+      box-shadow: 0 0 12px var(--neon-blue);
     }
 
-    .hero::after {
+    .header-box::after {
       right: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-yellow), transparent);
-      box-shadow: 0 0 14px var(--neon-yellow);
+      background: linear-gradient(180deg, transparent, var(--neon-violet), transparent);
+      box-shadow: 0 0 12px var(--neon-violet);
     }
 
-    .hero-top-line {
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 200%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-yellow), transparent);
-      animation: scanline 4.5s linear infinite;
-    }
-
-    .hero-badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .badge-green {
-      color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.38);
-      box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
-    }
-
-    .badge-yellow {
-      color: var(--neon-yellow);
-      background: rgba(255, 230, 0, 0.1);
-      border: 1px solid rgba(255, 230, 0, 0.38);
-      box-shadow: 0 0 12px rgba(255, 230, 0, 0.18);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(24px, 5vw, 34px);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(90deg, #ffffff 10%, var(--neon-green) 55%, var(--neon-yellow) 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 16px rgba(0, 255, 136, 0.35));
-    }
-
-    .hero-sub {
-      margin: 0 auto 18px;
-      max-width: 540px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Кнопки ссылок в шапке */
-    .links-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 460px) {
-      .links-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .link-btn {
+    .ny-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ice-glow);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
+      margin-bottom: 10px;
+      animation: pillFloat 3.6s ease-in-out infinite;
     }
 
-    .link-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .link-btn:active {
-      transform: scale(0.98);
-    }
-
-    .link-btn-channel {
-      color: #04110a;
-      background: linear-gradient(135deg, var(--neon-green), var(--neon-lime));
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.38);
-    }
-
-    .link-btn-channel:hover {
-      box-shadow: 0 0 26px rgba(0, 255, 136, 0.65);
-    }
-
-    .link-btn-admin {
-      color: var(--neon-yellow);
-      background: rgba(255, 230, 0, 0.09);
-      border: 1px solid rgba(255, 230, 0, 0.45);
-      box-shadow: 0 0 16px rgba(255, 230, 0, 0.16);
-    }
-
-    .link-btn-admin:hover {
-      background: rgba(255, 230, 0, 0.16);
-      box-shadow: 0 0 24px rgba(255, 230, 0, 0.35);
-    }
-
-    /* Поиск */
-    .search-wrap {
-      position: relative;
-      margin-bottom: 12px;
-      animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 42px 13px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(0, 255, 136, 0.18);
-      background: rgba(12, 18, 14, 0.9);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .search-input::placeholder {
-      color: #677c6e;
-    }
-
-    .search-input:focus {
-      border-color: var(--neon-green);
-      box-shadow:
-        -8px 0 20px -8px rgba(0, 255, 136, 0.5),
-        8px 0 20px -8px rgba(255, 230, 0, 0.45);
-    }
-
-    .clear-search {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: var(--text-secondary);
-      width: 24px;
-      height: 24px;
+    .ny-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      font-size: 15px;
-      line-height: 1;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, color 0.2s ease;
+      background: var(--neon-blue);
+      box-shadow: 0 0 8px var(--neon-blue);
     }
 
-    .clear-search:hover {
-      background: rgba(255, 230, 0, 0.22);
-      color: var(--neon-yellow);
+    .brand-title {
+      margin: 0 0 6px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(23px, 6.8vw, 32px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--neon-blue) 45%, var(--neon-violet) 85%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleShimmer 5s linear infinite, titleBreath 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.45));
     }
 
-    /* Вкладки разделов */
-    .tabs {
+    .brand-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Главные вкладки под мобильный экран */
+    .main-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
-      animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 15;
+      padding: 5px;
+      border-radius: 16px;
+      background: rgba(9, 10, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
-    .tab-btn {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(13, 19, 15, 0.88);
-      color: var(--text-secondary);
-      padding: 11px 6px;
+    .main-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 6px;
       border-radius: 12px;
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       text-align: center;
     }
 
-    .tab-btn:hover {
+    .main-tab:hover {
       color: #ffffff;
-      border-color: rgba(0, 255, 136, 0.42);
-      transform: translateY(-1px);
     }
 
-    .tab-btn.active {
-      color: #051009;
-      background: linear-gradient(135deg, var(--neon-green), var(--neon-yellow));
-      border-color: transparent;
-      font-weight: 700;
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.42);
+    .main-tab.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.36));
+      border-color: rgba(168, 85, 247, 0.6);
+      box-shadow:
+        0 0 16px rgba(168, 85, 247, 0.35),
+        inset 0 0 10px rgba(56, 189, 248, 0.2);
     }
 
-    /* Секции */
-    .section-block {
-      margin-bottom: 24px;
-    }
-
-    .section-block.hidden {
+    /* Панели вкладок */
+    .tab-panel {
       display: none;
+      animation: panelEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 6px 2px 13px;
+    .tab-panel.active {
+      display: block;
     }
 
-    .section-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      color: var(--neon-yellow);
-      background: rgba(255, 230, 0, 0.12);
-      border: 1px solid rgba(255, 230, 0, 0.4);
-      box-shadow: 0 0 12px rgba(255, 230, 0, 0.22);
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 0 14px rgba(0, 255, 136, 0.2);
-    }
-
-    /* Карточка правила с боковой неоновой подсветкой */
-    .rule-card {
+    /* Блоки с боковой подсветкой */
+    .glow-card {
       position: relative;
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px 18px;
+      border: 1px solid rgba(148, 163, 255, 0.14);
+      border-radius: 18px;
+      padding: 16px;
       margin-bottom: 12px;
       backdrop-filter: blur(12px);
       box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.4),
-        -8px 0 22px -12px rgba(0, 255, 136, 0.35),
-        8px 0 22px -12px rgba(255, 230, 0, 0.3);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-      opacity: 0;
-      transform: translateY(14px);
+        0 10px 26px rgba(0, 0, 0, 0.45),
+        -7px 0 20px -10px rgba(56, 189, 248, 0.45),
+        7px 0 20px -10px rgba(168, 85, 247, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
       overflow: hidden;
     }
 
-    .rule-card::before,
-    .rule-card::after {
+    .glow-card::before,
+    .glow-card::after {
       content: '';
       position: absolute;
       top: 14px;
       bottom: 14px;
       width: 2.5px;
       border-radius: 999px;
-      opacity: 0.72;
-      transition: opacity 0.28s ease, box-shadow 0.28s ease;
+      opacity: 0.85;
     }
 
-    .rule-card::before {
+    .glow-card::before {
       left: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-green), transparent);
-      box-shadow: 0 0 10px rgba(0, 255, 136, 0.65);
+      background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
+      box-shadow: 0 0 10px var(--neon-blue);
     }
 
-    .rule-card::after {
+    .glow-card::after {
       right: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-yellow), transparent);
-      box-shadow: 0 0 10px rgba(255, 230, 0, 0.65);
+      background: linear-gradient(180deg, transparent, var(--neon-violet), transparent);
+      box-shadow: 0 0 10px var(--neon-violet);
     }
 
-    .rule-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .rule-card.hidden {
-      display: none;
-    }
-
-    .rule-card:hover {
+    .glow-card:hover {
       background: var(--bg-card-hover);
-      transform: translateY(-2px);
-      border-color: rgba(0, 255, 136, 0.36);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.5),
-        -12px 0 28px -10px rgba(0, 255, 136, 0.6),
-        12px 0 28px -10px rgba(255, 230, 0, 0.55);
+      border-color: rgba(168, 85, 247, 0.38);
     }
 
-    .rule-card:hover::before,
-    .rule-card:hover::after {
-      opacity: 1;
-    }
-
-    .rule-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 9px;
-    }
-
-    .rule-code {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.34);
-      padding: 3px 9px;
-      border-radius: 7px;
-      flex-shrink: 0;
-      text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
-    }
-
-    .rule-name {
-      margin: 0;
-      font-size: 15.5px;
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 16px;
       font-weight: 700;
       color: #ffffff;
     }
 
-    .rule-text {
+    .card-text {
       margin: 0 0 10px;
       font-size: 13.5px;
-      line-height: 1.55;
-      color: #d7e3da;
+      line-height: 1.58;
+      color: #d8def5;
     }
 
-    .rule-text:last-child {
+    .card-text:last-child {
       margin-bottom: 0;
     }
 
-    .rule-list {
-      margin: 6px 0 10px;
-      padding-left: 18px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #d7e3da;
+    /* Сетка особенностей проекта */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
     }
 
-    .rule-list li {
+    .feature-chip {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(10, 11, 26, 0.78);
+      border: 1px solid rgba(99, 102, 241, 0.24);
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.05);
+    }
+
+    .feature-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--neon-blue);
       margin-bottom: 4px;
     }
 
-    .rule-list li::marker {
-      color: var(--neon-yellow);
+    .feature-desc {
+      display: block;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
     }
 
-    /* Плашка наказания */
-    .punishment {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 11px;
+    /* Кнопки ссылок */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, var(--neon-violet));
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.42);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-secondary {
+      color: var(--ice-glow);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    /* Поиск и подфильтры в правилах */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(9, 10, 22, 0.9);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .input-field::placeholder {
+      color: #6b7399;
+    }
+
+    .input-field:focus {
+      border-color: var(--neon-violet);
+      box-shadow:
+        -5px 0 16px -6px rgba(56, 189, 248, 0.45),
+        5px 0 16px -6px rgba(168, 85, 247, 0.5);
+    }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      border: 1px solid rgba(148, 163, 255, 0.15);
+      background: rgba(13, 14, 30, 0.85);
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab.active {
+      color: #ffffff;
+      background: rgba(99, 102, 241, 0.32);
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 2px 10px;
+    }
+
+    .sec-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      color: var(--neon-blue);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .rule-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 7px;
+    }
+
+    .rule-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      color: #d8b4fe;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      flex-shrink: 0;
+    }
+
+    .rule-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bullet-list {
+      margin: 6px 0 10px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #d8def5;
+    }
+
+    .bullet-list li {
+      margin-bottom: 3px;
+    }
+
+    .bullet-list li::marker {
+      color: var(--neon-blue);
+    }
+
+    .punish-box {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 10px;
       font-size: 12.5px;
       line-height: 1.45;
-      color: var(--danger-text);
+      color: #ffe4ea;
       background: var(--danger-bg);
-      border: 1px solid rgba(255, 77, 109, 0.25);
-      border-left: 3px solid var(--danger-accent);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-left: 3px solid var(--danger-border);
     }
 
-    .punishment strong {
-      color: #ff6b86;
-      text-transform: uppercase;
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
+    .punish-box strong {
+      color: #fda4af;
     }
 
-    .punishment-list {
+    .punish-list {
       margin: 4px 0 0;
       padding-left: 16px;
     }
 
-    .punishment-list li {
-      margin-bottom: 2px;
-    }
-
-    /* Плашка примечания */
     .note-box {
       margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: 11px;
+      padding: 8px 11px;
+      border-radius: 10px;
       font-size: 12.5px;
       line-height: 1.45;
-      color: #f8f6cc;
-      background: rgba(255, 230, 0, 0.08);
-      border: 1px solid rgba(255, 230, 0, 0.25);
-      border-left: 3px solid var(--neon-yellow);
+      color: #f3e8ff;
+      background: var(--note-bg);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-left: 3px solid var(--note-border);
     }
 
     .note-box strong {
-      color: var(--neon-yellow);
-      text-transform: uppercase;
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
+      color: #d8b4fe;
     }
 
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 36px 16px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px dashed rgba(0, 255, 136, 0.25);
-      color: var(--text-secondary);
-      font-size: 14px;
+    /* Форма заявки */
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 7px;
     }
 
-    /* Нижний блок контактов */
-    .footer-card {
-      margin-top: 28px;
-      padding: 18px 16px;
-      border-radius: 18px;
-      background: rgba(12, 18, 14, 0.88);
-      border: 1px solid rgba(0, 255, 136, 0.2);
-      text-align: center;
-      box-shadow:
-        -10px 0 24px -12px rgba(0, 255, 136, 0.4),
-        10px 0 24px -12px rgba(255, 230, 0, 0.4);
-    }
-
-    .footer-title {
-      margin: 0 0 6px;
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--neon-green);
+      color: var(--neon-blue);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
     }
 
-    .footer-sub {
-      margin: 0 0 14px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+    .step-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
     }
 
-    .to-top {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      border: 1px solid rgba(0, 255, 136, 0.48);
-      background: rgba(10, 16, 12, 0.94);
-      color: var(--neon-green);
-      font-size: 18px;
-      font-weight: 700;
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: all 0.25s ease;
-      z-index: 20;
+      padding: 12px;
+      border-radius: 13px;
+      background: rgba(9, 10, 22, 0.75);
+      border: 1px solid rgba(168, 85, 247, 0.3);
     }
 
-    .to-top.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 1px 0 0;
+      accent-color: var(--neon-violet);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
-    .to-top:hover {
-      background: linear-gradient(135deg, var(--neon-green), var(--neon-yellow));
-      color: #051009;
+    .check-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
     }
 
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-16px); }
+    .check-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--neon-blue);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .status-msg.success {
+      display: block;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(5, 6, 14, 0.85);
+      border: 1px dashed rgba(168, 85, 247, 0.35);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d8def5;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(16px); }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes scanline {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
+    @keyframes titleShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
 
-    @keyframes gridDrift {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(36px, 36px); }
+    @keyframes titleBreath {
+      0% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)); }
+      100% { filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55)); }
     }
 
-    @keyframes floatOrbOne {
+    @keyframes pillFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes sideGlow {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes driftBlue {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(65px, 50px) scale(1.15); }
+      100% { transform: translate(55px, 45px) scale(1.12); }
     }
 
-    @keyframes floatOrbTwo {
+    @keyframes driftViolet {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-70px, 60px) scale(1.12); }
+      100% { transform: translate(-60px, 50px) scale(1.15); }
     }
 
-    @keyframes floatOrbThree {
+    @keyframes driftIndigo {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(50px, -55px) scale(1.18); }
+      100% { transform: translate(40px, -45px) scale(1.1); }
     }
   </style>
 </head>
 <body>
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="aurora aurora-blue"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-indigo"></div>
+    <canvas id="snowCanvas"></canvas>
   </div>
 
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top-line"></div>
-      <div class="hero-badges">
-        <span class="badge badge-green">Official Rules</span>
-        <span class="badge badge-yellow">Head Admin: NODEAD</span>
+  <div class="app-shell">
+    <header class="header-box">
+      <div class="ny-pill">
+        <span class="ny-dot"></span>
+        <span>С наступающим Новым годом!</span>
       </div>
-      <h1>ASTRALDREAM SMP</h1>
-      <p class="hero-sub">Официальный регламент проекта. Незнание правил не освобождает от ответственности.</p>
-      <div class="links-row">
-        <a href="https://t.me/AstralDreamTeam" class="link-btn link-btn-channel" data-tg-link="https://t.me/AstralDreamTeam">Канал проекта</a>
-        <a href="https://t.me/m/DIcVVtcGYzA6" class="link-btn link-btn-admin" data-tg-link="https://t.me/m/DIcVVtcGYzA6">Связь с главной администрацией</a>
-      </div>
+      <h1 class="brand-title">ASTRAL DREAM</h1>
+      <p class="brand-sub">Полу-ванильный SMP-проект • Главный администратор: NODEAD</p>
     </header>
 
-    <div class="search-wrap">
-      <input type="text" id="searchInput" class="search-input" placeholder="Поиск по пункту, слову или наказанию...">
-      <button type="button" id="clearSearch" class="clear-search" aria-label="Очистить">×</button>
-    </div>
-
-    <nav class="tabs">
-      <button type="button" class="tab-btn active" data-filter="all">Все</button>
-      <button type="button" class="tab-btn" data-filter="chat">1. Чат</button>
-      <button type="button" class="tab-btn" data-filter="server">2. Сервер</button>
-      <button type="button" class="tab-btn" data-filter="mod">3. Модерация</button>
+    <nav class="main-tabs" aria-label="Разделы приложения">
+      <button type="button" class="main-tab active" data-tab="about">О проекте</button>
+      <button type="button" class="main-tab" data-tab="rules">Правила</button>
+      <button type="button" class="main-tab" data-tab="apply">Заявка</button>
     </nav>
 
-    <!-- РАЗДЕЛ 1: ПРАВИЛА ЧАТА -->
-    <section class="section-block" data-section="chat">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">Правила чата</h2>
+    <!-- ВКЛАДКА 1: О ПРОЕКТЕ -->
+    <section id="panel-about" class="tab-panel active">
+      <div class="glow-card">
+        <h2 class="card-title">Добро пожаловать в Astral Dream</h2>
+        <p class="card-text">
+          <strong>Astral Dream</strong> — это атмосферный полу-ванильный SMP-сервер, где классическое выживание сочетается с живыми механиками и постоянным движением. Здесь каждый день можно найти занятие по душе: от спокойного обустройства базы до участия в масштабных серверных активностях.
+        </p>
+        <p class="card-text">
+          Нас объединяет тёплое и открытое комьюнити — добрый коллектив всегда подскажет, поможет освоиться и поддержит новичка на старте.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-chip">
+            <span class="feature-name">Ивенты и активности</span>
+            <span class="feature-desc">Регулярные сюжетные и сезонные события с ценными наградами.</span>
+          </div>
+          <div class="feature-chip">
+            <span class="feature-name">Новые артефакты</span>
+            <span class="feature-desc">Уникальные предметы с особыми свойствами для исследования и боя.</span>
+          </div>
+          <div class="feature-chip">
+            <span class="feature-name">Мини-игры</span>
+            <span class="feature-desc">Быстрые развлечения между выживанием в компании друзей.</span>
+          </div>
+          <div class="feature-chip">
+            <span class="feature-name">Мировые ивенты и крафты</span>
+            <span class="feature-desc">Крупные события для всего сервера и кастомные рецепты.</span>
+          </div>
+        </div>
+
+        <div class="actions-stack">
+          <a href="https://t.me/AstralDreamTeam" class="btn-primary" data-tg-link="https://t.me/AstralDreamTeam">
+            Канал проекта Astral Dream
+          </a>
+          <a href="https://t.me/m/DIcVVtcGYzA6" class="btn-secondary" data-tg-link="https://t.me/m/DIcVVtcGYzA6">
+            Связь с главной администрацией (NODEAD)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ПРАВИЛА -->
+    <section id="panel-rules" class="tab-panel">
+      <div class="search-box">
+        <input type="text" id="ruleSearch" class="input-field" placeholder="Поиск по правилам, пунктам или срокам...">
       </div>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.1</span>
-          <h3 class="rule-name">Адекватное поведение</h3>
-        </div>
-        <p class="rule-text">Все участники обязаны соблюдать нормы адекватного общения и проявлять уважение друг к другу.</p>
-        <div class="punishment"><strong>Наказание:</strong> варн.</div>
-      </article>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sub="all">Все</button>
+        <button type="button" class="sub-tab" data-sub="chat">1. Чат</button>
+        <button type="button" class="sub-tab" data-sub="server">2. Сервер</button>
+        <button type="button" class="sub-tab" data-sub="mod">3. Мод-состав</button>
+      </div>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.2</span>
-          <h3 class="rule-name">Оскорбления</h3>
+      <!-- РАЗДЕЛ 1 -->
+      <div class="rule-section" data-sec="chat">
+        <div class="sec-head">
+          <span class="sec-tag">01</span>
+          <h2 class="sec-title">Правила чата</h2>
         </div>
-        <p class="rule-text">Запрещены любые оскорбления участников и администрации проекта.</p>
-        <div class="punishment">
-          <strong>Наказание:</strong>
-          <ul class="punishment-list">
-            <li>Обычное оскорбление — мут на 1 час.</li>
-            <li>Оскорбление родственников — мут на 6 часов.</li>
-            <li>Оскорбление администрации — мут на 24 часа.</li>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.1</span><h3 class="rule-title">Адекватное поведение</h3></div>
+          <p class="card-text">Все участники обязаны общаться уважительно и адекватно.</p>
+          <div class="punish-box"><strong>Наказание:</strong> варн.</div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.2</span><h3 class="rule-title">Оскорбления</h3></div>
+          <p class="card-text">Запрещены оскорбления участников и администрации проекта.</p>
+          <div class="punish-box">
+            <strong>Наказание:</strong>
+            <ul class="punish-list">
+              <li>Обычное оскорбление — мут на 1 час.</li>
+              <li>Оскорбление родственников — мут на 6 часов.</li>
+              <li>Оскорбление администрации — мут на 24 часа.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.3</span><h3 class="rule-title">Флуд и спам</h3></div>
+          <p class="card-text">Запрещены флуд, спам и бессмысленное засорение чата.</p>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 30 минут.</div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.4</span><h3 class="rule-title">Запрещённый контент</h3></div>
+          <p class="card-text">Запрещена отправка порнографии, сцен расчленения и шокирующего контента.</p>
+          <div class="punish-box"><strong>Наказание:</strong> варн и мут на 1 час.</div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.5</span><h3 class="rule-title">Политика</h3></div>
+          <p class="card-text">Запрещены политические конфликты, провокации и споры в формате выяснения отношений между странами.</p>
+          <div class="note-box"><strong>Примечание:</strong> спокойные политические дискуссии без оскорблений разрешены.</div>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 6 часов.</div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.6</span><h3 class="rule-title">Расизм и дискриминация</h3></div>
+          <p class="card-text">Запрещены расистские высказывания и дискриминация по любому признаку.</p>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 24 часа.</div>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.7</span><h3 class="rule-title">Угрозы и снос чата</h3></div>
+          <p class="card-text">Запрещены:</p>
+          <ul class="bullet-list">
+            <li>угрозы доксом;</li>
+            <li>угрозы деаноном;</li>
+            <li>угрозы сватом;</li>
+            <li>массовый снос чата.</li>
           </ul>
-        </div>
-      </article>
+          <div class="punish-box">
+            <strong>Наказание:</strong>
+            <ul class="punish-list">
+              <li>За снос чата — вечный бан.</li>
+              <li>За угрозы — мут на 7 дней и 2 варна.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.3</span>
-          <h3 class="rule-name">Флуд и спам</h3>
-        </div>
-        <p class="rule-text">Запрещены флуд, спам и бессмысленное засорение чата однотипными сообщениями.</p>
-        <div class="punishment"><strong>Наказание:</strong> мут на 30 минут.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.8</span><h3 class="rule-title">Голосовой чат</h3></div>
+          <p class="card-text">Оскорбления в голосовом чате запрещены.</p>
+          <div class="punish-box"><strong>Наказание:</strong> мут голосового чата на 24 часа и варн.</div>
+        </article>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.4</span>
-          <h3 class="rule-name">Запрещённый контент</h3>
-        </div>
-        <p class="rule-text">Запрещено публиковать порнографические материалы, сцены насилия, расчленения и иной шокирующий контент.</p>
-        <div class="punishment"><strong>Наказание:</strong> варн и мут на 1 час.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.9</span><h3 class="rule-title">Злоупотребление упоминаниями администрации</h3></div>
+          <p class="card-text">Запрещено многократно отмечать администрацию без необходимости (3 и более раз за 1 минуту).</p>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 2 часа.</div>
+        </article>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.5</span>
-          <h3 class="rule-name">Политика</h3>
-        </div>
-        <p class="rule-text">Запрещены политические конфликты, провокации и споры в формате выяснения отношений между странами.</p>
-        <div class="note-box"><strong>Примечание:</strong> спокойные политические дискуссии без оскорблений и провокаций разрешены.</div>
-        <div class="punishment"><strong>Наказание:</strong> мут на 6 часов.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.10</span><h3 class="rule-title">Оскорбление религии</h3></div>
+          <p class="card-text">Запрещено оскорблять любую религию в любой форме, включая шутки и провокации.</p>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 6 часов.</div>
+        </article>
 
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.6</span>
-          <h3 class="rule-name">Расизм и дискриминация</h3>
-        </div>
-        <p class="rule-text">Запрещены расистские высказывания и дискриминация участников по любому признаку.</p>
-        <div class="punishment"><strong>Наказание:</strong> мут на 24 часа.</div>
-      </article>
-
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.7</span>
-          <h3 class="rule-name">Угрозы и снос чата</h3>
-        </div>
-        <p class="rule-text">Категорически запрещены следующие действия:</p>
-        <ul class="rule-list">
-          <li>угрозы доксом;</li>
-          <li>угрозы деаноном;</li>
-          <li>угрозы сватом;</li>
-          <li>массовый снос чата.</li>
-        </ul>
-        <div class="punishment">
-          <strong>Наказание:</strong>
-          <ul class="punishment-list">
-            <li>За снос чата — вечный бан.</li>
-            <li>За угрозы — мут на 7 дней и 2 варна.</li>
+        <article class="glow-card rule-item" data-cat="chat">
+          <div class="rule-head"><span class="rule-num">1.11</span><h3 class="rule-title">Реклама</h3></div>
+          <p class="card-text">Запрещена реклама:</p>
+          <ul class="bullet-list">
+            <li>серверов;</li>
+            <li>сайтов;</li>
+            <li>TikTok-аккаунтов;</li>
+            <li>Discord-серверов;</li>
+            <li>любых сторонних проектов.</li>
           </ul>
-        </div>
-      </article>
-
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.8</span>
-          <h3 class="rule-name">Голосовой чат</h3>
-        </div>
-        <p class="rule-text">Запрещены любые оскорбления игроков и администрации в голосовом чате.</p>
-        <div class="punishment"><strong>Наказание:</strong> мут голосового чата на 24 часа и варн.</div>
-      </article>
-
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.9</span>
-          <h3 class="rule-name">Злоупотребление упоминаниями администрации</h3>
-        </div>
-        <p class="rule-text">Запрещено многократно отмечать администрацию без веской причины (3 и более упоминаний в течение 1 минуты).</p>
-        <div class="punishment"><strong>Наказание:</strong> мут на 2 часа.</div>
-      </article>
-
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.10</span>
-          <h3 class="rule-name">Оскорбление религии</h3>
-        </div>
-        <p class="rule-text">Запрещено оскорблять любую религию в любой форме, включая неуместные шутки и провокации.</p>
-        <div class="punishment"><strong>Наказание:</strong> мут на 6 часов.</div>
-      </article>
-
-      <article class="rule-card" data-category="chat">
-        <div class="rule-top">
-          <span class="rule-code">1.11</span>
-          <h3 class="rule-name">Реклама</h3>
-        </div>
-        <p class="rule-text">Запрещено размещение рекламы сторонних ресурсов:</p>
-        <ul class="rule-list">
-          <li>игровых серверов;</li>
-          <li>веб-сайтов;</li>
-          <li>TikTok-аккаунтов;</li>
-          <li>Discord-серверов;</li>
-          <li>любых других сторонних проектов.</li>
-        </ul>
-        <div class="punishment"><strong>Наказание:</strong> удаление рекламы и мут на 24 часа.</div>
-      </article>
-    </section>
-
-    <!-- РАЗДЕЛ 2: ПРАВИЛА СЕРВЕРА -->
-    <section class="section-block" data-section="server">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Правила сервера</h2>
+          <div class="punish-box"><strong>Наказание:</strong> удаление рекламы и мут на 24 часа.</div>
+        </article>
       </div>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.1</span>
-          <h3 class="rule-name">Гриферство</h3>
+      <!-- РАЗДЕЛ 2 -->
+      <div class="rule-section" data-sec="server">
+        <div class="sec-head">
+          <span class="sec-tag">02</span>
+          <h2 class="sec-title">Правила сервера</h2>
         </div>
-        <p class="rule-text">Запрещены гриферство игроков, кража ресурсов, поджог построек и любое другое нанесение вреда игроку или его базе.</p>
-        <div class="punishment"><strong>Наказание:</strong> бан на 24 часа.</div>
-        <div class="note-box"><strong>Примечание:</strong> за мелкую кражу администрация вправе назначить бан на 12 часов по своему усмотрению.</div>
-      </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.2</span>
-          <h3 class="rule-name">PvP</h3>
-        </div>
-        <p class="rule-text">Запрещено убивать игроков без веской игровой причины. Разрешается:</p>
-        <ul class="rule-list">
-          <li>защищаться при нападении;</li>
-          <li>атаковать грифера;</li>
-          <li>участвовать в PvP по взаимному согласию сторон.</li>
-        </ul>
-        <div class="punishment"><strong>Наказание:</strong> бан на 1 час.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.1</span><h3 class="rule-title">Гриферство</h3></div>
+          <p class="card-text">Гриферство игроков, кража ресурсов, поджог построек и любой другой вред игроку или его базе запрещены.</p>
+          <div class="punish-box"><strong>Наказание:</strong> бан на 24 часа.</div>
+          <div class="note-box"><strong>Примечание:</strong> за мелкую кражу администрация может выдать бан на 12 часов по своему усмотрению.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.3</span>
-          <h3 class="rule-name">Лаг-машины</h3>
-        </div>
-        <p class="rule-text">Создание и эксплуатация механизмов, намеренно вызывающих падение TPS и лаги сервера, строго запрещены.</p>
-        <div class="punishment"><strong>Наказание:</strong> вечный бан.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.2</span><h3 class="rule-title">PvP</h3></div>
+          <p class="card-text">Запрещено убивать игроков без причины. Разрешается:</p>
+          <ul class="bullet-list">
+            <li>защищаться при нападении;</li>
+            <li>атаковать грифера;</li>
+            <li>участвовать в PvP по взаимному согласию.</li>
+          </ul>
+          <div class="punish-box"><strong>Наказание:</strong> бан на 1 час.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.4</span>
-          <h3 class="rule-name">Запрещённые постройки</h3>
-        </div>
-        <p class="rule-text">На территории сервера запрещено возводить:</p>
-        <ul class="rule-list">
-          <li>изображения половых органов;</li>
-          <li>нацистскую символику и свастики;</li>
-          <li>иные оскорбительные или провокационные постройки.</li>
-        </ul>
-        <div class="punishment"><strong>Наказание:</strong> мут на 2 часа и заключение в бедроковую коробку на 2 часа.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.3</span><h3 class="rule-title">Лаг-машины</h3></div>
+          <p class="card-text">Создание и использование лаг-машин запрещено.</p>
+          <div class="punish-box"><strong>Наказание:</strong> вечный бан.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.5</span>
-          <h3 class="rule-name">Читы и запрещённые модификации</h3>
-        </div>
-        <p class="rule-text">Запрещено использование любых читов и модов, дающих нечестное игровое преимущество:</p>
-        <ul class="rule-list">
-          <li>X-Ray;</li>
-          <li>FreeCam;</li>
-          <li>модификации для поиска структур;</li>
-          <li>другие чит-клиенты и вспомогательные скрипты.</li>
-        </ul>
-        <div class="punishment"><strong>Наказание:</strong> бан на 7 дней и 2 варна.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.4</span><h3 class="rule-title">Запрещённые постройки</h3></div>
+          <p class="card-text">Запрещено строить:</p>
+          <ul class="bullet-list">
+            <li>половые органы;</li>
+            <li>свастики;</li>
+            <li>иные оскорбительные или провокационные постройки.</li>
+          </ul>
+          <div class="punish-box"><strong>Наказание:</strong> мут на 2 часа и помещение в бедроковую коробку на 2 часа.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.6</span>
-          <h3 class="rule-name">Обход наказания</h3>
-        </div>
-        <p class="rule-text">Любые попытки обойти действующее наказание через твинки или иные способы запрещены.</p>
-        <div class="punishment"><strong>Наказание:</strong> вечный бан.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.5</span><h3 class="rule-title">Читы</h3></div>
+          <p class="card-text">Запрещено использование любых читов и модификаций, дающих преимущество:</p>
+          <ul class="bullet-list">
+            <li>X-Ray;</li>
+            <li>FreeCam;</li>
+            <li>читы на поиск структур;</li>
+            <li>иные нечестные способы игры.</li>
+          </ul>
+          <div class="punish-box"><strong>Наказание:</strong> бан на 7 дней и 2 варна.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.7</span>
-          <h3 class="rule-name">Отказ от проверки</h3>
-        </div>
-        <p class="rule-text">Отказ от прохождения проверки на запрещённое ПО по требованию администрации или выход с сервера во время проверки запрещены.</p>
-        <div class="punishment"><strong>Наказание:</strong> бан на 5 дней.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.6</span><h3 class="rule-title">Обход наказания</h3></div>
+          <p class="card-text">Обход любого наказания запрещён.</p>
+          <div class="punish-box"><strong>Наказание:</strong> вечный бан.</div>
+        </article>
 
-      <article class="rule-card" data-category="server">
-        <div class="rule-top">
-          <span class="rule-code">2.8</span>
-          <h3 class="rule-name">Ложные показания</h3>
-        </div>
-        <p class="rule-text">Запрещено предоставлять фальсифицированные доказательства и намеренно обвинять невиновных игроков.</p>
-        <div class="punishment"><strong>Наказание:</strong> бан на 3 дня (если из-за ложного обвинения пострадал невиновный игрок).</div>
-      </article>
-    </section>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.7</span><h3 class="rule-title">Отказ от проверки</h3></div>
+          <p class="card-text">Отказ от проверки администрацией запрещён.</p>
+          <div class="punish-box"><strong>Наказание:</strong> бан на 5 дней.</div>
+        </article>
 
-    <!-- РАЗДЕЛ 3: ПРАВИЛА МОДЕРАЦИИ -->
-    <section class="section-block" data-section="mod">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Правила модерации</h2>
+        <article class="glow-card rule-item" data-cat="server">
+          <div class="rule-head"><span class="rule-num">2.8</span><h3 class="rule-title">Ложные показания</h3></div>
+          <p class="card-text">Запрещено предоставлять ложные доказательства и намеренно обвинять невиновных игроков.</p>
+          <div class="punish-box"><strong>Наказание:</strong> бан на 3 дня (если из-за ложного обвинения игрок получил наказание).</div>
+        </article>
       </div>
 
-      <article class="rule-card" data-category="mod">
-        <div class="rule-top">
-          <span class="rule-code">3.1</span>
-          <h3 class="rule-name">Хранение доказательств</h3>
+      <!-- РАЗДЕЛ 3 -->
+      <div class="rule-section" data-sec="mod">
+        <div class="sec-head">
+          <span class="sec-tag">03</span>
+          <h2 class="sec-title">Правила модерации</h2>
         </div>
-        <p class="rule-text">Модерация обязана фиксировать и отправлять доказательства каждого выданного мута, варна и бана в архив доказательств в течение 48 часов.</p>
-        <div class="punishment"><strong>Наказание:</strong> понижение в должности или снятие с поста модератора.</div>
-      </article>
 
-      <article class="rule-card" data-category="mod">
-        <div class="rule-top">
-          <span class="rule-code">3.2</span>
-          <h3 class="rule-name">Корректная выдача наказаний</h3>
-        </div>
-        <p class="rule-text">Запрещено выдавать наказания без веской причины либо указывать некорректную или несерьёзную причину.</p>
-        <div class="punishment"><strong>Наказание:</strong> понижение в должности.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="mod">
+          <div class="rule-head"><span class="rule-num">3.1</span><h3 class="rule-title">Хранение доказательств</h3></div>
+          <p class="card-text">Модерация обязана отправлять доказательства каждого мута, варна и бана в архив доказательств в течение 48 часов.</p>
+          <div class="punish-box"><strong>Наказание:</strong> снижение в должности или снятие с должности.</div>
+        </article>
 
-      <article class="rule-card" data-category="mod">
-        <div class="rule-top">
-          <span class="rule-code">3.3</span>
-          <h3 class="rule-name">Соблюдение общих правил</h3>
-        </div>
-        <p class="rule-text">На всех участников состава модерации в полной мере распространяются правила разделов №1 и №2.</p>
-      </article>
+        <article class="glow-card rule-item" data-cat="mod">
+          <div class="rule-head"><span class="rule-num">3.2</span><h3 class="rule-title">Выдача наказаний</h3></div>
+          <p class="card-text">Запрещено выдавать наказания без причины или с несерьёзной причиной.</p>
+          <div class="punish-box"><strong>Наказание:</strong> снижение в должности.</div>
+        </article>
 
-      <article class="rule-card" data-category="mod">
-        <div class="rule-top">
-          <span class="rule-code">3.4</span>
-          <h3 class="rule-name">Выполнение обязанностей</h3>
-        </div>
-        <p class="rule-text">Модерация обязана своевременно выполнять поручения старшей администрации в рамках своих полномочий.</p>
-      </article>
+        <article class="glow-card rule-item" data-cat="mod">
+          <div class="rule-head"><span class="rule-num">3.3</span><h3 class="rule-title">Соблюдение правил</h3></div>
+          <p class="card-text">На модерацию распространяются все правила разделов №1 и №2.</p>
+        </article>
 
-      <article class="rule-card" data-category="mod">
-        <div class="rule-top">
-          <span class="rule-code">3.5</span>
-          <h3 class="rule-name">Полномочия администрации</h3>
-        </div>
-        <p class="rule-text">Администрация вправе отступать от отдельных пунктов правил при исполнении служебных обязанностей, проведении мероприятий, проверок, расследований нарушений и технических работ, а также в случаях, когда этого требует ситуация.</p>
-        <div class="note-box"><strong>Принцип работы:</strong> все действия администрации направлены исключительно на поддержание порядка и развитие проекта AstralDream SMP.</div>
-      </article>
+        <article class="glow-card rule-item" data-cat="mod">
+          <div class="rule-head"><span class="rule-num">3.4</span><h3 class="rule-title">Выполнение обязанностей</h3></div>
+          <p class="card-text">Модерация обязана выполнять поручения администрации в рамках своих полномочий.</p>
+        </article>
+
+        <article class="glow-card rule-item" data-cat="mod">
+          <div class="rule-head"><span class="rule-num">3.5</span><h3 class="rule-title">Полномочия администрации</h3></div>
+          <p class="card-text">Администрация вправе отступать от отдельных правил только в рамках исполнения обязанностей, проведения мероприятий, проверок, расследований и технических работ, а также если сочтёт это необходимым.</p>
+          <div class="note-box"><strong>Принцип:</strong> все действия администрации направлены на поддержание порядка и развитие Astral Dream.</div>
+        </article>
+      </div>
+
+      <div id="rulesEmpty" class="glow-card hidden">
+        <p class="card-text" style="text-align:center;">По запросу ничего не найдено.</p>
+      </div>
     </section>
 
-    <div id="emptyState" class="empty-state">
-      По вашему запросу ничего не найдено. Попробуйте изменить поисковый запрос.
-    </div>
+    <!-- ВКЛАДКА 3: ЗАЯВКА -->
+    <section id="panel-apply" class="tab-panel">
+      <form id="appForm" novalidate>
+        <div class="glow-card">
+          <label for="fNickname" class="step-label">
+            <span class="step-badge">1</span>
+            <span>Ваш игровой никнейм?</span>
+          </label>
+          <input type="text" id="fNickname" class="input-field" placeholder="Например: AstralPlayer">
+          <div class="step-hint">Укажите точный ник в Minecraft</div>
+        </div>
 
-    <footer class="footer-card">
-      <p class="footer-title">ASTRALDREAM SMP • NODEAD</p>
-      <p class="footer-sub">Официальные ресурсы проекта и прямая связь с главной администрацией</p>
-      <div class="links-row">
-        <a href="https://t.me/AstralDreamTeam" class="link-btn link-btn-channel" data-tg-link="https://t.me/AstralDreamTeam">Канал AstralDream</a>
-        <a href="https://t.me/m/DIcVVtcGYzA6" class="link-btn link-btn-admin" data-tg-link="https://t.me/m/DIcVVtcGYzA6">Написать NODEAD</a>
-      </div>
-    </footer>
+        <div class="glow-card">
+          <label for="fName" class="step-label">
+            <span class="step-badge">2</span>
+            <span>Ваше имя / псевдоним в интернете</span>
+          </label>
+          <input type="text" id="fName" class="input-field" placeholder="Например: Артём / Key">
+          <div class="step-hint">Как к вам обращаться в команде и чате</div>
+        </div>
+
+        <div class="glow-card">
+          <label for="fAge" class="step-label">
+            <span class="step-badge">3</span>
+            <span>Возраст</span>
+          </label>
+          <input type="number" id="fAge" class="input-field" min="10" max="99" placeholder="Например: 15">
+          <div class="step-hint">Укажите полный возраст числом</div>
+        </div>
+
+        <div class="glow-card">
+          <label for="fTime" class="step-label">
+            <span class="step-badge">4</span>
+            <span>Насколько много времени сможете уделять проекту?</span>
+          </label>
+          <input type="text" id="fTime" class="input-field" placeholder="Например: 2–3 часа в будни, до 5 часов в выходные">
+          <div class="step-hint">Примерный онлайн в день или в неделю</div>
+        </div>
+
+        <div class="glow-card">
+          <label class="check-row" for="fAgree">
+            <input type="checkbox" id="fAgree">
+            <span>
+              <span class="check-title">Я принимаю правила, и готов отправить заявку</span>
+              <span class="check-sub">Поставьте галочку, чтобы подтвердить согласие с правилами сервера</span>
+            </span>
+          </label>
+
+          <button type="submit" class="btn-primary" style="margin-top: 12px;">
+            Отправить заявку на верификацию
+          </button>
+
+          <div id="formStatus" class="status-msg"></div>
+          <div id="formPreview" class="preview-box"></div>
+          <button type="button" id="copyAppBtn" class="btn-secondary hidden" style="margin-top: 8px;">
+            Скопировать текст анкеты
+          </button>
+        </div>
+      </form>
+    </section>
   </div>
-
-  <button type="button" id="toTop" class="to-top" aria-label="Наверх">↑</button>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
-      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060907');
-      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060907');
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060611');
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060611');
     }
 
-    function haptic(type = 'light') {
+    function haptic(style = 'light') {
       if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === 'function') {
-        tg.HapticFeedback.impactOccurred(type);
+        tg.HapticFeedback.impactOccurred(style);
       }
     }
 
-    // Открытие ссылок Telegram нативно внутри клиента или в новой вкладке на ПК
-    document.querySelectorAll('[data-tg-link]').forEach((link) => {
-      link.addEventListener('click', (e) => {
+    // Ссылки Telegram
+    document.querySelectorAll('[data-tg-link]').forEach((el) => {
+      el.addEventListener('click', (e) => {
         haptic('light');
-        const url = link.getAttribute('data-tg-link');
+        const url = el.getAttribute('data-tg-link');
         if (tg && typeof tg.openTelegramLink === 'function') {
           e.preventDefault();
           tg.openTelegramLink(url);
         } else {
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
         }
       });
     });
 
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const sections = document.querySelectorAll('.section-block');
-    const cards = document.querySelectorAll('.rule-card');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearch = document.getElementById('clearSearch');
-    const emptyState = document.getElementById('emptyState');
-    const toTopBtn = document.getElementById('toTop');
+    // Переключение главных вкладок
+    const mainTabs = document.querySelectorAll('.main-tab');
+    const panels = document.querySelectorAll('.tab-panel');
 
-    let activeCategory = 'all';
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    mainTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        haptic('light');
+        const target = tab.dataset.tab;
+        mainTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        panels.forEach((p) => p.classList.toggle('active', p.id === `panel-${target}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-    }, { threshold: 0.08 });
-
-    cards.forEach((card, idx) => {
-      card.style.transitionDelay = `${Math.min(idx * 25, 220)}ms`;
-      observer.observe(card);
     });
 
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      clearSearch.style.display = query ? 'flex' : 'none';
+    // Фильтры и поиск внутри правил
+    const subTabs = document.querySelectorAll('.sub-tab');
+    const ruleSections = document.querySelectorAll('.rule-section');
+    const ruleItems = document.querySelectorAll('.rule-item');
+    const ruleSearch = document.getElementById('ruleSearch');
+    const rulesEmpty = document.getElementById('rulesEmpty');
+    let activeSub = 'all';
 
-      let totalVisible = 0;
+    function filterRules() {
+      const q = ruleSearch.value.trim().toLowerCase();
+      let shownTotal = 0;
 
-      sections.forEach((section) => {
-        const sectionCat = section.dataset.section;
-        const sectionCards = section.querySelectorAll('.rule-card');
-        let sectionVisibleCount = 0;
+      ruleSections.forEach((sec) => {
+        const secCat = sec.dataset.sec;
+        const items = sec.querySelectorAll('.rule-item');
+        let shownInSec = 0;
 
-        sectionCards.forEach((card) => {
-          const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-          const matchesText = !query || card.textContent.toLowerCase().includes(query);
-          const show = matchesCategory && matchesText;
-
-          card.classList.toggle('hidden', !show);
-          if (show) {
-            card.classList.add('visible');
-            sectionVisibleCount++;
-            totalVisible++;
+        items.forEach((item) => {
+          const catOk = activeSub === 'all' || item.dataset.cat === activeSub;
+          const textOk = !q || item.textContent.toLowerCase().includes(q);
+          const visible = catOk && textOk;
+          item.classList.toggle('hidden', !visible);
+          if (visible) {
+            shownInSec++;
+            shownTotal++;
           }
         });
 
-        const showSection = (activeCategory === 'all' || sectionCat === activeCategory) && sectionVisibleCount > 0;
-        section.classList.toggle('hidden', !showSection);
+        const secVisible = (activeSub === 'all' || secCat === activeSub) && shownInSec > 0;
+        sec.classList.toggle('hidden', !secVisible);
       });
 
-      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+      rulesEmpty.classList.toggle('hidden', shownTotal > 0);
     }
 
-    tabButtons.forEach((btn) => {
+    subTabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         haptic('light');
-        tabButtons.forEach((b) => b.classList.remove('active'));
+        subTabs.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        activeCategory = btn.dataset.filter;
-        applyFilters();
+        activeSub = btn.dataset.sub;
+        filterRules();
       });
     });
 
-    searchInput.addEventListener('input', applyFilters);
+    ruleSearch.addEventListener('input', filterRules);
 
-    clearSearch.addEventListener('click', () => {
+    // Пошаговая проверка и отправка анкеты
+    const appForm = document.getElementById('appForm');
+    const fNickname = document.getElementById('fNickname');
+    const fName = document.getElementById('fName');
+    const fAge = document.getElementById('fAge');
+    const fTime = document.getElementById('fTime');
+    const fAgree = document.getElementById('fAgree');
+    const formStatus = document.getElementById('formStatus');
+    const formPreview = document.getElementById('formPreview');
+    const copyAppBtn = document.getElementById('copyAppBtn');
+
+    function showStatus(type, text) {
+      formStatus.className = `status-msg ${type}`;
+      formStatus.textContent = text;
+    }
+
+    appForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const steps = [
+        { el: fNickname, val: fNickname.value.trim(), msg: 'Шаг 1: укажите ваш игровой никнейм.' },
+        { el: fName, val: fName.value.trim(), msg: 'Шаг 2: укажите ваше имя или псевдоним в интернете.' },
+        { el: fAge, val: fAge.value.trim(), msg: 'Шаг 3: укажите ваш возраст.' },
+        { el: fTime, val: fTime.value.trim(), msg: 'Шаг 4: укажите, сколько времени сможете уделять проекту.' }
+      ];
+
+      for (const step of steps) {
+        if (!step.val) {
+          haptic('heavy');
+          showStatus('error', step.msg);
+          step.el.focus();
+          step.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+
+      const ageNum = Number(fAge.value);
+      if (!Number.isFinite(ageNum) || ageNum < 8 || ageNum > 99) {
+        haptic('heavy');
+        showStatus('error', 'Шаг 3: введите корректный возраст числом.');
+        fAge.focus();
+        return;
+      }
+
+      if (!fAgree.checked) {
+        haptic('heavy');
+        showStatus('error', 'Шаг 5: поставьте галочку «Я принимаю правила, и готов отправить заявку».');
+        fAgree.focus();
+        return;
+      }
+
+      const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+        ? `@${tg.initDataUnsafe.user.username || tg.initDataUnsafe.user.id}`
+        : 'Не указан';
+
+      const formattedText =
+        `Новая заявка на ASTRAL DREAM\n` +
+        `1. Никнейм: ${fNickname.value.trim()}\n` +
+        `2. Имя / псевдоним: ${fName.value.trim()}\n` +
+        `3. Возраст: ${ageNum}\n` +
+        `4. Время на проект: ${fTime.value.trim()}\n` +
+        `5. Правила приняты: Да\n` +
+        `Аккаунт Telegram: ${tgUser}`;
+
+      formPreview.textContent = formattedText;
+      formPreview.style.display = 'block';
+      copyAppBtn.classList.remove('hidden');
+
+      const payload = JSON.stringify({
+        type: 'astral_dream_application',
+        nickname: fNickname.value.trim(),
+        name: fName.value.trim(),
+        age: ageNum,
+        time_per_day: fTime.value.trim(),
+        accepted_rules: true,
+        formatted: formattedText
+      });
+
+      if (tg && typeof tg.sendData === 'function' && tg.initData) {
+        haptic('medium');
+        showStatus('success', 'Заявка отправлена боту на верификацию.');
+        tg.sendData(payload);
+      } else {
+        haptic('medium');
+        showStatus('success', 'Анкета сформирована! Если бот открыт через кнопку меню Web App, данные уйдут напрямую в бота — или скопируйте текст ниже.');
+      }
+    });
+
+    copyAppBtn.addEventListener('click', async () => {
       haptic('light');
-      searchInput.value = '';
-      applyFilters();
-      searchInput.focus();
+      try {
+        await navigator.clipboard.writeText(formPreview.textContent);
+        showStatus('success', 'Текст анкеты скопирован в буфер обмена.');
+      } catch (_) {
+        showStatus('error', 'Не удалось скопировать автоматически — выделите текст вручную.');
+      }
     });
 
-    window.addEventListener('scroll', () => {
-      toTopBtn.classList.toggle('show', window.scrollY > 360);
-    }, { passive: true });
+    // Зацикленный мягкий снегопад на Canvas
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
 
-    toTopBtn.addEventListener('click', () => {
-      haptic('medium');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 16000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.1 + Math.random() * 2.2,
+        vy: 0.35 + Math.random() * 0.85,
+        vx: -0.25 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        tint: Math.random() > 0.5 ? '186, 230, 253' : '216, 180, 254'
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.phase += 0.015;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.25;
+
+        if (f.y > canvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x < -8) f.x = canvas.width + 8;
+        if (f.x > canvas.width + 8) f.x = -8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${f.tint}, 0.68)`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    drawSnow();
   </script>
 </body>
 </html>
