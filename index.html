@@ -50,7 +50,7 @@
       position: relative;
     }
 
-    /* Яркий зацикленный фон, адаптированный под AMOLED и WebView */
+    /* Многослойное новогоднее оформление заднего фона */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -58,19 +58,50 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(99, 102, 241, 0.34) 0%, transparent 70%),
-        radial-gradient(ellipse 85% 40% at 50% 100%, rgba(168, 85, 247, 0.26) 0%, transparent 70%),
-        #04040d;
+        radial-gradient(ellipse 95% 45% at 50% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 68%),
+        radial-gradient(ellipse 90% 45% at 50% 100%, rgba(168, 85, 247, 0.24) 0%, transparent 68%),
+        linear-gradient(180deg, #070718 0%, #04040d 55%, #060514 100%);
     }
 
     .bg-grid {
       position: absolute;
-      inset: -48px;
+      inset: -64px;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
-      background-size: 32px 32px;
-      animation: gridMove 20s linear infinite;
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+      animation: gridMove 22s linear infinite;
+    }
+
+    /* Зацикленные неоновые волны-дуги на заднем плане */
+    .bg-wave {
+      position: absolute;
+      left: -25%;
+      width: 150%;
+      height: 220px;
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(125, 211, 252, 0.22);
+      box-shadow: 0 -8px 28px rgba(56, 189, 248, 0.14);
+      will-change: transform, opacity;
+    }
+
+    .bg-wave-1 {
+      top: 18%;
+      border-top-color: rgba(56, 189, 248, 0.26);
+      animation: waveFloatA 12s ease-in-out infinite alternate;
+    }
+
+    .bg-wave-2 {
+      top: 52%;
+      border-top-color: rgba(192, 132, 252, 0.26);
+      box-shadow: 0 -8px 28px rgba(168, 85, 247, 0.16);
+      animation: waveFloatB 15s ease-in-out infinite alternate;
+    }
+
+    .bg-wave-3 {
+      top: 80%;
+      border-top-color: rgba(99, 102, 241, 0.24);
+      animation: waveFloatA 18s ease-in-out infinite alternate-reverse;
     }
 
     .orb {
@@ -80,29 +111,29 @@
     }
 
     .orb-blue {
-      width: 260px;
-      height: 260px;
-      top: -60px;
-      left: -70px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0) 70%);
+      width: 280px;
+      height: 280px;
+      top: -65px;
+      left: -75px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0) 72%);
       animation: driftOne 11s ease-in-out infinite alternate;
     }
 
     .orb-violet {
-      width: 280px;
-      height: 280px;
+      width: 300px;
+      height: 300px;
       top: 28%;
-      right: -90px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.38) 0%, rgba(168, 85, 247, 0) 70%);
+      right: -95px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.38) 0%, rgba(168, 85, 247, 0) 72%);
       animation: driftTwo 14s ease-in-out infinite alternate;
     }
 
     .orb-indigo {
-      width: 300px;
-      height: 300px;
-      bottom: -80px;
-      left: 10%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0) 70%);
+      width: 310px;
+      height: 310px;
+      bottom: -85px;
+      left: 8%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0) 72%);
       animation: driftThree 16s ease-in-out infinite alternate;
     }
 
@@ -119,7 +150,7 @@
       position: relative;
     }
 
-    /* Мобильная новогодняя шапка с сочной боковой и верхней подсветкой */
+    /* Новогодняя шапка */
     .header-box {
       position: relative;
       text-align: center;
@@ -139,7 +170,6 @@
       animation: headerPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Бегущий луч по верху шапки */
     .header-beam {
       position: absolute;
       top: 0;
@@ -150,7 +180,6 @@
       animation: beamSlide 3.4s linear infinite;
     }
 
-    /* Чёткие неоновые полосы по левому и правому краю (видны на любом телефоне) */
     .header-box::before,
     .header-box::after {
       content: '';
@@ -174,7 +203,6 @@
       box-shadow: 0 0 12px var(--neon-violet);
     }
 
-    /* Новогодняя плашка */
     .ny-pill {
       display: inline-flex;
       align-items: center;
@@ -202,7 +230,6 @@
       animation: diamondSpin 2.5s linear infinite;
     }
 
-    /* Двухслойный неоновый заголовок ASTRAL DREAM (работает без мыла на iOS и Android) */
     .title-wrap {
       position: relative;
       display: inline-block;
@@ -274,7 +301,7 @@
       font-weight: 700;
     }
 
-    /* Удобные мобильные вкладки под большой палец */
+    /* Главные вкладки */
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -318,7 +345,6 @@
       transform: scale(0.96);
     }
 
-    /* Панели */
     .tab-panel {
       display: none;
     }
@@ -336,7 +362,6 @@
     .tab-panel.active .glow-card:nth-child(4) { animation-delay: 0.12s; }
     .tab-panel.active .glow-card:nth-child(5) { animation-delay: 0.16s; }
 
-    /* Карточки с яркой внутренней боковой подсветкой для телефонов */
     .glow-card {
       position: relative;
       background:
@@ -345,7 +370,7 @@
         linear-gradient(165deg, var(--bg-card-2), var(--bg-card));
       border: 1px solid rgba(148, 163, 255, 0.22);
       border-radius: 18px;
-      padding: 15px 15px;
+      padding: 15px;
       margin-bottom: 11px;
       box-shadow:
         0 8px 22px rgba(0, 0, 0, 0.52),
@@ -394,7 +419,6 @@
       margin-bottom: 0;
     }
 
-    /* Сетка особенностей: 1 колонка на узких экранах, 2 на широких */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -431,7 +455,6 @@
       color: var(--text-muted);
     }
 
-    /* Кнопки */
     .actions-stack {
       display: flex;
       flex-direction: column;
@@ -488,7 +511,6 @@
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    /* Поля ввода: font-size 16px предотвращает авто-зум iPhone при фокусе */
     .search-box {
       margin-bottom: 10px;
     }
@@ -517,7 +539,6 @@
       box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
     }
 
-    /* Подвкладки правил */
     .sub-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -649,7 +670,6 @@
       color: #e9d5ff;
     }
 
-    /* Анкета */
     .step-label {
       display: flex;
       align-items: center;
@@ -819,7 +839,17 @@
 
     @keyframes gridMove {
       0% { transform: translate(0, 0); }
-      100% { transform: translate(32px, 32px); }
+      100% { transform: translate(34px, 34px); }
+    }
+
+    @keyframes waveFloatA {
+      0% { transform: translateY(-12px) rotate(-1.5deg); opacity: 0.65; }
+      100% { transform: translateY(14px) rotate(1.5deg); opacity: 1; }
+    }
+
+    @keyframes waveFloatB {
+      0% { transform: translateY(14px) rotate(1.5deg); opacity: 0.65; }
+      100% { transform: translateY(-12px) rotate(-1.5deg); opacity: 1; }
     }
 
     @keyframes driftOne {
@@ -841,6 +871,9 @@
 <body>
   <div class="bg-layer" aria-hidden="true">
     <div class="bg-grid"></div>
+    <div class="bg-wave bg-wave-1"></div>
+    <div class="bg-wave bg-wave-2"></div>
+    <div class="bg-wave bg-wave-3"></div>
     <div class="orb orb-blue"></div>
     <div class="orb orb-violet"></div>
     <div class="orb orb-indigo"></div>
@@ -1386,13 +1419,78 @@
       }
     });
 
-    // Retina-оптимизированный снегопад и сине-фиолетовые искры для экранов телефонов
+    // Красивые кристаллические снежинки, звёздочки и искры на заднем плане
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
-    let flakes = [];
-    let sparks = [];
+    let snowflakes = [];
+    let stars = [];
     let w = 0;
     let h = 0;
+    let scrollOffset = 0;
+
+    window.addEventListener('scroll', () => {
+      scrollOffset = window.scrollY || 0;
+    }, { passive: true });
+
+    function drawSnowflake(x, y, size, angle, alpha, isBlue) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha;
+
+      const stroke = isBlue ? '#7dd3fc' : '#e9d5ff';
+      const glow = isBlue ? 'rgba(56, 189, 248, 0.55)' : 'rgba(168, 85, 247, 0.55)';
+
+      ctx.strokeStyle = stroke;
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = size * 0.9;
+      ctx.lineWidth = Math.max(1, size * 0.11);
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -size);
+        ctx.stroke();
+
+        // Боковые веточки кристалла
+        const branchLen = size * 0.34;
+        const branchPos = -size * 0.62;
+        ctx.beginPath();
+        ctx.moveTo(0, branchPos);
+        ctx.lineTo(-branchLen * 0.7, branchPos - branchLen * 0.7);
+        ctx.moveTo(0, branchPos);
+        ctx.lineTo(branchLen * 0.7, branchPos - branchLen * 0.7);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawFourPointStar(x, y, r, angle, alpha, isBlue) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha;
+
+      ctx.fillStyle = isBlue ? '#38bdf8' : '#c084fc';
+      ctx.shadowColor = isBlue ? 'rgba(56, 189, 248, 0.7)' : 'rgba(168, 85, 247, 0.7)';
+      ctx.shadowBlur = r * 2.2;
+
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r * 1.6 : r * 0.42;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1402,71 +1500,65 @@
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const area = w * h;
-      const snowCount = Math.max(36, Math.min(64, Math.floor(area / 10000)));
-      const sparkCount = Math.max(18, Math.min(30, Math.floor(area / 20000)));
+      const snowCount = Math.max(16, Math.min(26, Math.floor((w * h) / 22000)));
+      const starCount = Math.max(10, Math.min(18, Math.floor((w * h) / 36000)));
 
-      flakes = Array.from({ length: snowCount }, () => ({
+      snowflakes = Array.from({ length: snowCount }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.1 + Math.random() * 2.1,
-        vy: 0.4 + Math.random() * 0.95,
-        vx: -0.25 + Math.random() * 0.5,
+        size: 6 + Math.random() * 9,
+        vy: 0.35 + Math.random() * 0.75,
+        vx: -0.22 + Math.random() * 0.44,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (-0.008 + Math.random() * 0.016),
         phase: Math.random() * Math.PI * 2,
-        tint: Math.random() > 0.45 ? '186, 230, 253' : '221, 214, 254'
+        alpha: 0.32 + Math.random() * 0.36,
+        parallax: 0.15 + Math.random() * 0.25,
+        isBlue: idx % 2 === 0
       }));
 
-      sparks = Array.from({ length: sparkCount }, () => ({
+      stars = Array.from({ length: starCount }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.4 + Math.random() * 1.9,
-        vy: -(0.3 + Math.random() * 0.7),
+        r: 2.2 + Math.random() * 2.8,
+        vy: -(0.18 + Math.random() * 0.4),
+        angle: Math.random() * Math.PI,
         phase: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.5 ? '56, 189, 248' : '168, 85, 247'
+        isBlue: idx % 2 === 1
       }));
     }
 
     function animateFx() {
       ctx.clearRect(0, 0, w, h);
 
-      for (const f of flakes) {
-        f.phase += 0.018;
+      for (const f of snowflakes) {
+        f.phase += 0.016;
+        f.angle += f.rotSpeed;
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * 0.3;
+        f.x += f.vx + Math.sin(f.phase) * 0.35;
 
-        if (f.y > h + 6) {
-          f.y = -6;
+        if (f.y > h + 24) {
+          f.y = -24;
           f.x = Math.random() * w;
         }
-        if (f.x < -8) f.x = w + 8;
-        if (f.x > w + 8) f.x = -8;
+        if (f.x < -24) f.x = w + 24;
+        if (f.x > w + 24) f.x = -24;
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${f.tint}, 0.78)`;
-        ctx.fill();
+        const py = ((f.y - scrollOffset * f.parallax) % (h + 48));
+        const drawY = py < -24 ? py + h + 48 : py;
+        drawSnowflake(f.x, drawY, f.size, f.angle, f.alpha, f.isBlue);
       }
 
-      for (const s of sparks) {
-        s.phase += 0.032;
+      for (const s of stars) {
+        s.phase += 0.03;
+        s.angle += 0.012;
         s.y += s.vy;
-        s.x += Math.cos(s.phase) * 0.35;
-
-        if (s.y < -8) {
-          s.y = h + 8;
+        if (s.y < -20) {
+          s.y = h + 20;
           s.x = Math.random() * w;
         }
-
-        const alpha = 0.32 + (Math.sin(s.phase * 1.6) + 1) * 0.32;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.color}, ${(alpha * 0.25).toFixed(2)})`;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(2)})`;
-        ctx.fill();
+        const twinkle = 0.2 + (Math.sin(s.phase) + 1) * 0.28;
+        drawFourPointStar(s.x, s.y, s.r, s.angle, twinkle, s.isBlue);
       }
 
       requestAnimationFrame(animateFx);
