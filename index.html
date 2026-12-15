@@ -10,20 +10,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #04040d;
-      --bg-card: #0c0d20;
-      --bg-card-2: #121430;
+      --bg-deep: #050512;
+      --bg-glass: rgba(13, 15, 36, 0.56);
+      --bg-glass-2: rgba(20, 22, 52, 0.62);
       --neon-blue: #38bdf8;
       --neon-cyan: #7dd3fc;
       --neon-violet: #a855f7;
       --neon-purple: #d8b4fe;
       --neon-indigo: #6366f1;
       --ice-glow: #e0f2fe;
-      --text-main: #f6f8ff;
-      --text-muted: #a3acd1;
-      --danger-bg: rgba(244, 63, 94, 0.14);
+      --text-main: #f8faff;
+      --text-muted: #b4bce0;
+      --danger-bg: rgba(244, 63, 94, 0.16);
       --danger-border: #fb7185;
-      --note-bg: rgba(168, 85, 247, 0.15);
+      --note-bg: rgba(168, 85, 247, 0.18);
       --note-border: #c084fc;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -41,7 +41,7 @@
 
     body {
       margin: 0;
-      padding: calc(12px + var(--safe-top)) 12px calc(36px + var(--safe-bottom));
+      padding: calc(12px + var(--safe-top)) 12px calc(38px + var(--safe-bottom));
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-deep);
@@ -50,93 +50,84 @@
       position: relative;
     }
 
-    /* Многослойное новогоднее оформление заднего фона */
+    /* Красивый новогодний фон за текстом и блоками */
     .bg-layer {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 95% 45% at 50% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 68%),
-        radial-gradient(ellipse 90% 45% at 50% 100%, rgba(168, 85, 247, 0.24) 0%, transparent 68%),
-        linear-gradient(180deg, #070718 0%, #04040d 55%, #060514 100%);
+        radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 26%, rgba(168, 85, 247, 0.30) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.28) 0%, transparent 55%),
+        linear-gradient(180deg, #07081c 0%, #050512 52%, #070618 100%);
     }
 
-    .bg-grid {
+    /* Переливающиеся новогодние сияния позади элементов */
+    .bg-aurora {
       position: absolute;
-      inset: -64px;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
-      background-size: 34px 34px;
-      animation: gridMove 22s linear infinite;
-    }
-
-    /* Зацикленные неоновые волны-дуги на заднем плане */
-    .bg-wave {
-      position: absolute;
-      left: -25%;
-      width: 150%;
-      height: 220px;
       border-radius: 50%;
-      border-top: 1.5px solid rgba(125, 211, 252, 0.22);
-      box-shadow: 0 -8px 28px rgba(56, 189, 248, 0.14);
       will-change: transform, opacity;
     }
 
-    .bg-wave-1 {
-      top: 18%;
-      border-top-color: rgba(56, 189, 248, 0.26);
-      animation: waveFloatA 12s ease-in-out infinite alternate;
+    .bg-aurora-a {
+      width: 340px;
+      height: 340px;
+      top: 4%;
+      left: -80px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(56, 189, 248, 0) 70%);
+      animation: auroraA 11s ease-in-out infinite alternate;
     }
 
-    .bg-wave-2 {
-      top: 52%;
-      border-top-color: rgba(192, 132, 252, 0.26);
-      box-shadow: 0 -8px 28px rgba(168, 85, 247, 0.16);
-      animation: waveFloatB 15s ease-in-out infinite alternate;
-    }
-
-    .bg-wave-3 {
-      top: 80%;
-      border-top-color: rgba(99, 102, 241, 0.24);
-      animation: waveFloatA 18s ease-in-out infinite alternate-reverse;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      will-change: transform;
-    }
-
-    .orb-blue {
-      width: 280px;
-      height: 280px;
-      top: -65px;
-      left: -75px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0) 72%);
-      animation: driftOne 11s ease-in-out infinite alternate;
-    }
-
-    .orb-violet {
-      width: 300px;
-      height: 300px;
-      top: 28%;
+    .bg-aurora-b {
+      width: 360px;
+      height: 360px;
+      top: 34%;
       right: -95px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.38) 0%, rgba(168, 85, 247, 0) 72%);
-      animation: driftTwo 14s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.36) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: auroraB 13s ease-in-out infinite alternate;
     }
 
-    .orb-indigo {
-      width: 310px;
-      height: 310px;
-      bottom: -85px;
+    .bg-aurora-c {
+      width: 380px;
+      height: 380px;
+      bottom: -80px;
       left: 8%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0) 72%);
-      animation: driftThree 16s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 72%);
+      animation: auroraC 15s ease-in-out infinite alternate;
     }
 
+    /* Волнистые новогодние дуги позади блоков */
+    .bg-arc {
+      position: absolute;
+      left: -30%;
+      width: 160%;
+      height: 210px;
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(186, 230, 253, 0.22);
+      box-shadow: 0 -6px 24px rgba(56, 189, 248, 0.14);
+    }
+
+    .bg-arc-1 {
+      top: 14%;
+      animation: arcDrift1 10s ease-in-out infinite alternate;
+    }
+
+    .bg-arc-2 {
+      top: 46%;
+      border-top-color: rgba(216, 180, 254, 0.24);
+      box-shadow: 0 -6px 24px rgba(168, 85, 247, 0.16);
+      animation: arcDrift2 13s ease-in-out infinite alternate;
+    }
+
+    .bg-arc-3 {
+      top: 76%;
+      border-top-color: rgba(125, 211, 252, 0.2);
+      animation: arcDrift1 16s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Холст со снежинками, огоньками и звёздами */
     #fxCanvas {
       position: absolute;
       inset: 0;
@@ -144,13 +135,15 @@
       height: 100%;
     }
 
+    /* Контент поверх живого фона */
     .app-shell {
       max-width: 520px;
       margin: 0 auto;
       position: relative;
+      z-index: 1;
     }
 
-    /* Новогодняя шапка */
+    /* Шапка с живым фоном за текстом */
     .header-box {
       position: relative;
       text-align: center;
@@ -158,14 +151,14 @@
       margin-bottom: 12px;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.22), transparent 42%),
-        radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.24), transparent 42%),
-        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.25), transparent 65%),
-        linear-gradient(170deg, #131533 0%, #090a19 100%);
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.16) 45%, transparent 75%),
+        linear-gradient(170deg, rgba(22, 25, 58, 0.68) 0%, rgba(10, 12, 28, 0.76) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(168, 85, 247, 0.48);
       box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       overflow: hidden;
       animation: headerPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -213,10 +206,10 @@
       font-weight: 700;
       letter-spacing: 0.03em;
       color: #ffffff;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.3), rgba(56, 189, 248, 0.25));
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.34), rgba(56, 189, 248, 0.28));
       background-size: 200% auto;
-      border: 1px solid rgba(192, 132, 252, 0.65);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+      border: 1px solid rgba(192, 132, 252, 0.68);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.42);
       margin-bottom: 12px;
       animation: pillFloat 3s ease-in-out infinite, bgShift 3.5s linear infinite;
     }
@@ -247,10 +240,10 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(168, 85, 247, 0.65);
+      color: rgba(168, 85, 247, 0.68);
       text-shadow:
-        0 0 14px rgba(56, 189, 248, 0.85),
-        0 0 28px rgba(168, 85, 247, 0.85);
+        0 0 14px rgba(56, 189, 248, 0.88),
+        0 0 28px rgba(168, 85, 247, 0.88);
       user-select: none;
       pointer-events: none;
       animation: glowBreath 2.6s ease-in-out infinite alternate;
@@ -285,7 +278,7 @@
       margin: 6px auto 0;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, var(--neon-blue), #ffffff, var(--neon-violet), transparent);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
       animation: linePulse 2.8s ease-in-out infinite alternate;
     }
 
@@ -312,9 +305,11 @@
       z-index: 25;
       padding: 5px;
       border-radius: 16px;
-      background: rgba(8, 9, 22, 0.94);
-      border: 1px solid rgba(168, 85, 247, 0.38);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+      background: rgba(10, 12, 28, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
     }
 
     .main-tab {
@@ -334,11 +329,11 @@
 
     .main-tab.active {
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.45));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(168, 85, 247, 0.48));
       border-color: rgba(192, 132, 252, 0.72);
       box-shadow:
         0 0 16px rgba(168, 85, 247, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .main-tab:active {
@@ -362,19 +357,22 @@
     .tab-panel.active .glow-card:nth-child(4) { animation-delay: 0.12s; }
     .tab-panel.active .glow-card:nth-child(5) { animation-delay: 0.16s; }
 
+    /* Полупрозрачные карточки, чтобы был виден красивый новогодний фон за ними */
     .glow-card {
       position: relative;
       background:
-        radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.15), transparent 36%),
-        linear-gradient(165deg, var(--bg-card-2), var(--bg-card));
-      border: 1px solid rgba(148, 163, 255, 0.22);
+        radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.17), transparent 40%),
+        linear-gradient(165deg, var(--bg-glass-2), var(--bg-glass));
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 1px solid rgba(165, 180, 252, 0.24);
       border-radius: 18px;
       padding: 15px;
       margin-bottom: 11px;
       box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 8px 22px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
       overflow: hidden;
     }
 
@@ -406,13 +404,15 @@
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
     }
 
     .card-text {
       margin: 0 0 10px;
       font-size: 13.5px;
       line-height: 1.56;
-      color: #dce2f9;
+      color: #eef2ff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }
 
     .card-text:last-child {
@@ -435,8 +435,8 @@
     .feature-chip {
       padding: 11px 12px;
       border-radius: 14px;
-      background: rgba(8, 9, 22, 0.85);
-      border: 1px solid rgba(99, 102, 241, 0.34);
+      background: rgba(11, 13, 32, 0.62);
+      border: 1px solid rgba(129, 140, 248, 0.34);
       box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.08);
     }
 
@@ -507,8 +507,8 @@
 
     .btn-secondary {
       color: var(--ice-glow);
-      background: rgba(56, 189, 248, 0.13);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.48);
     }
 
     .search-box {
@@ -520,8 +520,10 @@
       min-height: 44px;
       padding: 11px 14px;
       border-radius: 13px;
-      border: 1px solid rgba(148, 163, 255, 0.28);
-      background: rgba(8, 9, 22, 0.94);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      background: rgba(10, 12, 28, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: var(--text-main);
       font-family: inherit;
       font-size: 16px;
@@ -530,13 +532,13 @@
     }
 
     .input-field::placeholder {
-      color: #6b7399;
+      color: #7d86b0;
       font-size: 14px;
     }
 
     .input-field:focus {
       border-color: var(--neon-violet);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.42);
     }
 
     .sub-tabs {
@@ -548,8 +550,10 @@
 
     .sub-tab {
       min-height: 36px;
-      border: 1px solid rgba(148, 163, 255, 0.2);
-      background: rgba(12, 13, 28, 0.9);
+      border: 1px solid rgba(165, 180, 252, 0.22);
+      background: rgba(12, 14, 34, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: var(--text-muted);
       padding: 7px 3px;
       border-radius: 10px;
@@ -561,9 +565,9 @@
 
     .sub-tab.active {
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(99, 102, 241, 0.42));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(99, 102, 241, 0.46));
       border-color: var(--neon-blue);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.38);
     }
 
     .sec-head {
@@ -580,8 +584,8 @@
       padding: 3px 8px;
       border-radius: 7px;
       color: var(--neon-blue);
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     .sec-title {
@@ -589,6 +593,7 @@
       font-size: 15.5px;
       font-weight: 700;
       color: #ffffff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .rule-head {
@@ -605,8 +610,8 @@
       padding: 3px 8px;
       border-radius: 7px;
       color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.42);
+      background: rgba(168, 85, 247, 0.24);
+      border: 1px solid rgba(168, 85, 247, 0.45);
       flex-shrink: 0;
     }
 
@@ -622,7 +627,7 @@
       padding-left: 18px;
       font-size: 13px;
       line-height: 1.5;
-      color: #dce2f9;
+      color: #eef2ff;
     }
 
     .bullet-list li {
@@ -641,7 +646,7 @@
       line-height: 1.45;
       color: #ffe4ea;
       background: var(--danger-bg);
-      border: 1px solid rgba(251, 113, 133, 0.28);
+      border: 1px solid rgba(251, 113, 133, 0.3);
       border-left: 3px solid var(--danger-border);
     }
 
@@ -662,7 +667,7 @@
       line-height: 1.45;
       color: #f3e8ff;
       background: var(--note-bg);
-      border: 1px solid rgba(192, 132, 252, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.3);
       border-left: 3px solid var(--note-border);
     }
 
@@ -691,8 +696,8 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--neon-blue);
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       flex-shrink: 0;
     }
 
@@ -709,8 +714,8 @@
       cursor: pointer;
       padding: 12px;
       border-radius: 13px;
-      background: rgba(8, 9, 22, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.38);
+      background: rgba(10, 12, 28, 0.68);
+      border: 1px solid rgba(168, 85, 247, 0.4);
     }
 
     .check-row input[type="checkbox"] {
@@ -748,14 +753,14 @@
     .status-msg.error {
       display: block;
       color: #fecdd3;
-      background: rgba(244, 63, 94, 0.16);
+      background: rgba(244, 63, 94, 0.18);
       border: 1px solid rgba(251, 113, 133, 0.48);
     }
 
     .status-msg.success {
       display: block;
       color: #e0f2fe;
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       border: 1px solid rgba(56, 189, 248, 0.48);
     }
 
@@ -763,11 +768,11 @@
       margin-top: 10px;
       padding: 11px;
       border-radius: 12px;
-      background: rgba(5, 6, 14, 0.9);
+      background: rgba(7, 8, 20, 0.82);
       border: 1px dashed rgba(168, 85, 247, 0.45);
       font-size: 12px;
       line-height: 1.5;
-      color: #dce2f9;
+      color: #eef2ff;
       white-space: pre-wrap;
       display: none;
     }
@@ -837,46 +842,40 @@
       100% { left: 160%; }
     }
 
-    @keyframes gridMove {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(34px, 34px); }
+    @keyframes auroraA {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(55px, 40px) scale(1.12); }
     }
 
-    @keyframes waveFloatA {
-      0% { transform: translateY(-12px) rotate(-1.5deg); opacity: 0.65; }
-      100% { transform: translateY(14px) rotate(1.5deg); opacity: 1; }
+    @keyframes auroraB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-55px, 45px) scale(1.15); }
     }
 
-    @keyframes waveFloatB {
-      0% { transform: translateY(14px) rotate(1.5deg); opacity: 0.65; }
-      100% { transform: translateY(-12px) rotate(-1.5deg); opacity: 1; }
+    @keyframes auroraC {
+      0% { transform: translate(0, 0) scale(0.96); }
+      100% { transform: translate(40px, -40px) scale(1.1); }
     }
 
-    @keyframes driftOne {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(45px, 35px); }
+    @keyframes arcDrift1 {
+      0% { transform: translateY(-10px) rotate(-1.5deg); opacity: 0.65; }
+      100% { transform: translateY(12px) rotate(1.5deg); opacity: 1; }
     }
 
-    @keyframes driftTwo {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-45px, 40px); }
-    }
-
-    @keyframes driftThree {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(35px, -35px); }
+    @keyframes arcDrift2 {
+      0% { transform: translateY(12px) rotate(1.5deg); opacity: 0.65; }
+      100% { transform: translateY(-10px) rotate(-1.5deg); opacity: 1; }
     }
   </style>
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-wave bg-wave-1"></div>
-    <div class="bg-wave bg-wave-2"></div>
-    <div class="bg-wave bg-wave-3"></div>
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-violet"></div>
-    <div class="orb orb-indigo"></div>
+    <div class="bg-aurora bg-aurora-a"></div>
+    <div class="bg-aurora bg-aurora-b"></div>
+    <div class="bg-aurora bg-aurora-c"></div>
+    <div class="bg-arc bg-arc-1"></div>
+    <div class="bg-arc bg-arc-2"></div>
+    <div class="bg-arc bg-arc-3"></div>
     <canvas id="fxCanvas"></canvas>
   </div>
 
@@ -1240,8 +1239,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#04040d');
-      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#04040d');
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#050512');
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#050512');
     }
 
     function haptic(style = 'light') {
@@ -1419,18 +1418,13 @@
       }
     });
 
-    // Красивые кристаллические снежинки, звёздочки и искры на заднем плане
+    // Зацикленные снежинки, новогодние огоньки и звёздочки позади блоков
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
     let snowflakes = [];
-    let stars = [];
+    let bulbs = [];
     let w = 0;
     let h = 0;
-    let scrollOffset = 0;
-
-    window.addEventListener('scroll', () => {
-      scrollOffset = window.scrollY || 0;
-    }, { passive: true });
 
     function drawSnowflake(x, y, size, angle, alpha, isBlue) {
       ctx.save();
@@ -1438,13 +1432,10 @@
       ctx.rotate(angle);
       ctx.globalAlpha = alpha;
 
-      const stroke = isBlue ? '#7dd3fc' : '#e9d5ff';
-      const glow = isBlue ? 'rgba(56, 189, 248, 0.55)' : 'rgba(168, 85, 247, 0.55)';
-
-      ctx.strokeStyle = stroke;
-      ctx.shadowColor = glow;
+      ctx.strokeStyle = isBlue ? '#7dd3fc' : '#e9d5ff';
+      ctx.shadowColor = isBlue ? 'rgba(56, 189, 248, 0.65)' : 'rgba(168, 85, 247, 0.65)';
       ctx.shadowBlur = size * 0.9;
-      ctx.lineWidth = Math.max(1, size * 0.11);
+      ctx.lineWidth = Math.max(1.1, size * 0.12);
       ctx.lineCap = 'round';
 
       for (let i = 0; i < 6; i++) {
@@ -1454,40 +1445,38 @@
         ctx.lineTo(0, -size);
         ctx.stroke();
 
-        // Боковые веточки кристалла
-        const branchLen = size * 0.34;
-        const branchPos = -size * 0.62;
+        const bLen = size * 0.35;
+        const bPos = -size * 0.62;
         ctx.beginPath();
-        ctx.moveTo(0, branchPos);
-        ctx.lineTo(-branchLen * 0.7, branchPos - branchLen * 0.7);
-        ctx.moveTo(0, branchPos);
-        ctx.lineTo(branchLen * 0.7, branchPos - branchLen * 0.7);
+        ctx.moveTo(0, bPos);
+        ctx.lineTo(-bLen * 0.72, bPos - bLen * 0.72);
+        ctx.moveTo(0, bPos);
+        ctx.lineTo(bLen * 0.72, bPos - bLen * 0.72);
         ctx.stroke();
       }
 
       ctx.restore();
     }
 
-    function drawFourPointStar(x, y, r, angle, alpha, isBlue) {
+    function drawHolidayBulb(x, y, r, phase, isBlue) {
+      const pulse = 0.45 + (Math.sin(phase) + 1) * 0.35;
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = pulse;
 
-      ctx.fillStyle = isBlue ? '#38bdf8' : '#c084fc';
-      ctx.shadowColor = isBlue ? 'rgba(56, 189, 248, 0.7)' : 'rgba(168, 85, 247, 0.7)';
-      ctx.shadowBlur = r * 2.2;
-
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r * 1.6 : r * 0.42;
-        const a = (i * Math.PI) / 4;
-        const px = Math.cos(a) * rad;
-        const py = Math.sin(a) * rad;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      const grad = ctx.createRadialGradient(x, y, 0.5, x, y, r * 3.4);
+      if (isBlue) {
+        grad.addColorStop(0, '#e0f2fe');
+        grad.addColorStop(0.35, 'rgba(56, 189, 248, 0.75)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      } else {
+        grad.addColorStop(0, '#faf5ff');
+        grad.addColorStop(0.35, 'rgba(192, 132, 252, 0.75)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
       }
-      ctx.closePath();
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 3.4, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -1500,36 +1489,45 @@
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const snowCount = Math.max(16, Math.min(26, Math.floor((w * h) / 22000)));
-      const starCount = Math.max(10, Math.min(18, Math.floor((w * h) / 36000)));
+      const snowCount = Math.max(20, Math.min(34, Math.floor((w * h) / 17000)));
+      const bulbCount = Math.max(12, Math.min(20, Math.floor((w * h) / 32000)));
 
-      snowflakes = Array.from({ length: snowCount }, (_, idx) => ({
+      snowflakes = Array.from({ length: snowCount }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        size: 6 + Math.random() * 9,
+        size: 7 + Math.random() * 10,
         vy: 0.35 + Math.random() * 0.75,
-        vx: -0.22 + Math.random() * 0.44,
+        vx: -0.25 + Math.random() * 0.5,
         angle: Math.random() * Math.PI * 2,
-        rotSpeed: (-0.008 + Math.random() * 0.016),
+        rotSpeed: -0.009 + Math.random() * 0.018,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.32 + Math.random() * 0.36,
-        parallax: 0.15 + Math.random() * 0.25,
-        isBlue: idx % 2 === 0
+        alpha: 0.38 + Math.random() * 0.36,
+        isBlue: i % 2 === 0
       }));
 
-      stars = Array.from({ length: starCount }, (_, idx) => ({
+      bulbs = Array.from({ length: bulbCount }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 2.2 + Math.random() * 2.8,
-        vy: -(0.18 + Math.random() * 0.4),
-        angle: Math.random() * Math.PI,
+        r: 2.5 + Math.random() * 3,
+        vy: -(0.12 + Math.random() * 0.25),
         phase: Math.random() * Math.PI * 2,
-        isBlue: idx % 2 === 1
+        speed: 0.025 + Math.random() * 0.025,
+        isBlue: i % 2 === 1
       }));
     }
 
     function animateFx() {
       ctx.clearRect(0, 0, w, h);
+
+      for (const b of bulbs) {
+        b.phase += b.speed;
+        b.y += b.vy;
+        if (b.y < -20) {
+          b.y = h + 20;
+          b.x = Math.random() * w;
+        }
+        drawHolidayBulb(b.x, b.y, b.r, b.phase, b.isBlue);
+      }
 
       for (const f of snowflakes) {
         f.phase += 0.016;
@@ -1537,28 +1535,14 @@
         f.y += f.vy;
         f.x += f.vx + Math.sin(f.phase) * 0.35;
 
-        if (f.y > h + 24) {
-          f.y = -24;
+        if (f.y > h + 26) {
+          f.y = -26;
           f.x = Math.random() * w;
         }
-        if (f.x < -24) f.x = w + 24;
-        if (f.x > w + 24) f.x = -24;
+        if (f.x < -26) f.x = w + 26;
+        if (f.x > w + 26) f.x = -26;
 
-        const py = ((f.y - scrollOffset * f.parallax) % (h + 48));
-        const drawY = py < -24 ? py + h + 48 : py;
-        drawSnowflake(f.x, drawY, f.size, f.angle, f.alpha, f.isBlue);
-      }
-
-      for (const s of stars) {
-        s.phase += 0.03;
-        s.angle += 0.012;
-        s.y += s.vy;
-        if (s.y < -20) {
-          s.y = h + 20;
-          s.x = Math.random() * w;
-        }
-        const twinkle = 0.2 + (Math.sin(s.phase) + 1) * 0.28;
-        drawFourPointStar(s.x, s.y, s.r, s.angle, twinkle, s.isBlue);
+        drawSnowflake(f.x, f.y, f.size, f.angle, f.alpha, f.isBlue);
       }
 
       requestAnimationFrame(animateFx);
