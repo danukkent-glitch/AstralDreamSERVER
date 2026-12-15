@@ -7,23 +7,24 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #060611;
-      --bg-card: rgba(14, 15, 32, 0.84);
-      --bg-card-hover: rgba(20, 21, 44, 0.94);
+      --bg-deep: #050510;
+      --bg-card: rgba(13, 14, 31, 0.82);
+      --bg-card-hover: rgba(19, 21, 45, 0.94);
       --neon-blue: #38bdf8;
+      --neon-cyan: #7dd3fc;
       --neon-violet: #a855f7;
+      --neon-purple: #c084fc;
       --neon-indigo: #6366f1;
       --ice-glow: #e0f2fe;
       --text-main: #f5f7ff;
       --text-muted: #9ea6c9;
       --danger-bg: rgba(244, 63, 94, 0.12);
       --danger-border: #fb7185;
-      --note-bg: rgba(168, 85, 247, 0.12);
+      --note-bg: rgba(168, 85, 247, 0.13);
       --note-border: #c084fc;
-      --ok-color: #38bdf8;
     }
 
     * {
@@ -37,7 +38,7 @@
 
     body {
       margin: 0;
-      padding: 14px 12px 86px;
+      padding: 14px 12px 92px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-deep);
@@ -46,7 +47,7 @@
       position: relative;
     }
 
-    /* Зацикленный сине-фиолетовый новогодний фон */
+    /* Многослойный зацикленный фон */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -54,51 +55,76 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 55%),
-        linear-gradient(180deg, #070714 0%, #05050e 100%);
+        radial-gradient(circle at 50% -5%, rgba(99, 102, 241, 0.28) 0%, transparent 58%),
+        radial-gradient(circle at 50% 105%, rgba(168, 85, 247, 0.2) 0%, transparent 55%),
+        linear-gradient(180deg, #070716 0%, #04040c 100%);
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -60px;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      animation: gridMove 24s linear infinite;
+      opacity: 0.75;
     }
 
     .aurora {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.36;
+      filter: blur(85px);
+      opacity: 0.38;
       will-change: transform, opacity;
     }
 
     .aurora-blue {
       width: 340px;
       height: 340px;
-      top: -80px;
+      top: -90px;
       left: -80px;
       background: radial-gradient(circle, var(--neon-blue), transparent 72%);
-      animation: driftBlue 14s ease-in-out infinite alternate;
+      animation: driftBlue 13s ease-in-out infinite alternate;
     }
 
     .aurora-violet {
-      width: 360px;
-      height: 360px;
-      top: 22%;
-      right: -100px;
+      width: 380px;
+      height: 380px;
+      top: 20%;
+      right: -110px;
       background: radial-gradient(circle, var(--neon-violet), transparent 72%);
-      animation: driftViolet 17s ease-in-out infinite alternate;
+      animation: driftViolet 16s ease-in-out infinite alternate;
     }
 
     .aurora-indigo {
-      width: 380px;
-      height: 380px;
-      bottom: -110px;
-      left: 15%;
+      width: 390px;
+      height: 390px;
+      bottom: -120px;
+      left: 12%;
       background: radial-gradient(circle, var(--neon-indigo), transparent 72%);
-      animation: driftIndigo 19s ease-in-out infinite alternate;
+      animation: driftIndigo 18s ease-in-out infinite alternate;
     }
 
-    #snowCanvas {
+    .cosmic-ring {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      width: 440px;
+      height: 440px;
+      margin-left: -220px;
+      border-radius: 50%;
+      border: 1px dashed rgba(125, 211, 252, 0.14);
+      box-shadow: inset 0 0 40px rgba(168, 85, 247, 0.08);
+      animation: ringSpin 40s linear infinite;
+    }
+
+    #fxCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.78;
+      opacity: 0.9;
     }
 
     .app-shell {
@@ -107,94 +133,165 @@
       position: relative;
     }
 
-    /* Шапка */
+    /* Эффектная новогодняя шапка */
     .header-box {
       position: relative;
       text-align: center;
-      padding: 22px 16px 20px;
+      padding: 26px 16px 22px;
       margin-bottom: 14px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(18, 19, 42, 0.92), rgba(10, 11, 24, 0.94));
-      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22), transparent 65%),
+        linear-gradient(165deg, rgba(19, 20, 46, 0.94), rgba(9, 10, 23, 0.96));
+      border: 1px solid rgba(168, 85, 247, 0.42);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.6),
-        -8px 0 22px -10px rgba(56, 189, 248, 0.55),
-        8px 0 22px -10px rgba(168, 85, 247, 0.55),
-        inset 0 0 24px rgba(99, 102, 241, 0.08);
+        0 16px 40px rgba(0, 0, 0, 0.65),
+        -10px 0 26px -10px rgba(56, 189, 248, 0.65),
+        10px 0 26px -10px rgba(168, 85, 247, 0.65),
+        inset 0 0 28px rgba(99, 102, 241, 0.14);
       overflow: hidden;
-      animation: fadeDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: headerEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    /* Бегущий световой луч по верхнему краю шапки */
+    .header-beam {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), #ffffff, var(--neon-violet), transparent);
+      animation: beamSlide 4s linear infinite;
+    }
+
+    /* Пульсирующие неоновые полосы по бокам */
     .header-box::before,
     .header-box::after {
       content: '';
       position: absolute;
       top: 14px;
       bottom: 14px;
-      width: 3px;
+      width: 3.5px;
       border-radius: 999px;
-      animation: sideGlow 3.2s ease-in-out infinite alternate;
+      animation: sideEnergy 2.6s ease-in-out infinite alternate;
     }
 
     .header-box::before {
       left: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
-      box-shadow: 0 0 12px var(--neon-blue);
+      background: linear-gradient(180deg, transparent, var(--neon-blue), var(--ice-glow), var(--neon-blue), transparent);
+      box-shadow: 0 0 14px var(--neon-blue);
     }
 
     .header-box::after {
       right: 0;
-      background: linear-gradient(180deg, transparent, var(--neon-violet), transparent);
-      box-shadow: 0 0 12px var(--neon-violet);
+      background: linear-gradient(180deg, transparent, var(--neon-violet), var(--neon-purple), var(--neon-violet), transparent);
+      box-shadow: 0 0 14px var(--neon-violet);
     }
 
+    /* Новогодний бейдж */
     .ny-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+      gap: 8px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--ice-glow);
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.18));
-      border: 1px solid rgba(192, 132, 252, 0.42);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
-      margin-bottom: 10px;
-      animation: pillFloat 3.6s ease-in-out infinite;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.24), rgba(56, 189, 248, 0.2));
+      background-size: 200% auto;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      box-shadow:
+        0 0 18px rgba(168, 85, 247, 0.35),
+        inset 0 0 10px rgba(56, 189, 248, 0.2);
+      margin-bottom: 14px;
+      animation: pillFloat 3.4s ease-in-out infinite, bgShift 4s linear infinite;
     }
 
-    .ny-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--neon-blue);
-      box-shadow: 0 0 8px var(--neon-blue);
+    .ny-star {
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--neon-blue), 0 0 16px var(--neon-violet);
+      animation: starTwinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    /* Украшенный анимированный главный заголовок */
+    .title-stage {
+      position: relative;
+      display: inline-block;
+      margin: 2px auto 8px;
+      padding: 4px 10px;
+      animation: titleFloat 4.2s ease-in-out infinite;
+    }
+
+    .title-halo {
+      position: absolute;
+      inset: -8px -18px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.22), transparent 72%);
+      filter: blur(12px);
+      z-index: 0;
+      animation: haloPulse 3s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
     .brand-title {
-      margin: 0 0 6px;
+      position: relative;
+      z-index: 1;
+      margin: 0;
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(23px, 6.8vw, 32px);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      background: linear-gradient(90deg, #ffffff 0%, var(--neon-blue) 45%, var(--neon-violet) 85%, #ffffff 100%);
-      background-size: 200% auto;
+      font-size: clamp(26px, 7.6vw, 37px);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: linear-gradient(
+        105deg,
+        #ffffff 0%,
+        #bae6fd 22%,
+        #38bdf8 42%,
+        #ffffff 50%,
+        #c084fc 62%,
+        #a855f7 82%,
+        #ffffff 100%
+      );
+      background-size: 240% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: titleShimmer 5s linear infinite, titleBreath 3s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.45));
+      animation:
+        titleShimmer 3.8s linear infinite,
+        titleGlowPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .title-underline {
+      position: relative;
+      z-index: 1;
+      height: 2px;
+      width: 72%;
+      margin: 6px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), #ffffff, var(--neon-violet), transparent);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+      animation: lineExpand 3.2s ease-in-out infinite alternate;
     }
 
     .brand-sub {
-      margin: 0;
+      margin: 8px 0 0;
       font-size: 12.5px;
+      font-weight: 500;
       color: var(--text-muted);
-      line-height: 1.45;
+      letter-spacing: 0.02em;
     }
 
-    /* Главные вкладки под мобильный экран */
+    .brand-sub span {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    /* Главные вкладки */
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -202,16 +299,19 @@
       margin-bottom: 14px;
       position: sticky;
       top: 8px;
-      z-index: 15;
+      z-index: 20;
       padding: 5px;
-      border-radius: 16px;
-      background: rgba(9, 10, 22, 0.88);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border-radius: 17px;
+      background: rgba(8, 9, 21, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(99, 102, 241, 0.14);
     }
 
     .main-tab {
+      position: relative;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
@@ -221,8 +321,9 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       text-align: center;
+      overflow: hidden;
     }
 
     .main-tab:hover {
@@ -231,37 +332,46 @@
 
     .main-tab.active {
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.36));
-      border-color: rgba(168, 85, 247, 0.6);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(168, 85, 247, 0.42));
+      border-color: rgba(192, 132, 252, 0.65);
       box-shadow:
-        0 0 16px rgba(168, 85, 247, 0.35),
-        inset 0 0 10px rgba(56, 189, 248, 0.2);
+        0 0 18px rgba(168, 85, 247, 0.42),
+        inset 0 0 12px rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
     }
 
     /* Панели вкладок */
     .tab-panel {
       display: none;
-      animation: panelEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    /* Блоки с боковой подсветкой */
+    .tab-panel.active .glow-card {
+      animation: cardCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tab-panel.active .glow-card:nth-child(2) { animation-delay: 0.05s; }
+    .tab-panel.active .glow-card:nth-child(3) { animation-delay: 0.1s; }
+    .tab-panel.active .glow-card:nth-child(4) { animation-delay: 0.15s; }
+    .tab-panel.active .glow-card:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Карточки с живой боковой подсветкой */
     .glow-card {
       position: relative;
       background: var(--bg-card);
-      border: 1px solid rgba(148, 163, 255, 0.14);
+      border: 1px solid rgba(148, 163, 255, 0.16);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
       backdrop-filter: blur(12px);
       box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.45),
-        -7px 0 20px -10px rgba(56, 189, 248, 0.45),
-        7px 0 20px -10px rgba(168, 85, 247, 0.45);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        -7px 0 22px -10px rgba(56, 189, 248, 0.5),
+        7px 0 22px -10px rgba(168, 85, 247, 0.5);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
       overflow: hidden;
     }
 
@@ -269,28 +379,33 @@
     .glow-card::after {
       content: '';
       position: absolute;
-      top: 14px;
-      bottom: 14px;
+      top: 12px;
+      bottom: 12px;
       width: 2.5px;
       border-radius: 999px;
-      opacity: 0.85;
+      animation: sideEnergy 3s ease-in-out infinite alternate;
     }
 
     .glow-card::before {
       left: 0;
       background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
-      box-shadow: 0 0 10px var(--neon-blue);
+      box-shadow: 0 0 11px var(--neon-blue);
     }
 
     .glow-card::after {
       right: 0;
       background: linear-gradient(180deg, transparent, var(--neon-violet), transparent);
-      box-shadow: 0 0 10px var(--neon-violet);
+      box-shadow: 0 0 11px var(--neon-violet);
     }
 
     .glow-card:hover {
       background: var(--bg-card-hover);
-      border-color: rgba(168, 85, 247, 0.38);
+      border-color: rgba(168, 85, 247, 0.42);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.52),
+        -10px 0 26px -10px rgba(56, 189, 248, 0.7),
+        10px 0 26px -10px rgba(168, 85, 247, 0.7);
     }
 
     .card-title {
@@ -311,7 +426,7 @@
       margin-bottom: 0;
     }
 
-    /* Сетка особенностей проекта */
+    /* Сетка особенностей */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -320,11 +435,18 @@
     }
 
     .feature-chip {
+      position: relative;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(10, 11, 26, 0.78);
-      border: 1px solid rgba(99, 102, 241, 0.24);
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.05);
+      background: rgba(10, 11, 26, 0.82);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.06);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .feature-name {
@@ -338,11 +460,11 @@
     .feature-desc {
       display: block;
       font-size: 12px;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--text-muted);
     }
 
-    /* Кнопки ссылок */
+    /* Кнопки с анимацией блика */
     .actions-stack {
       display: flex;
       flex-direction: column;
@@ -352,6 +474,7 @@
 
     .btn-primary,
     .btn-secondary {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -364,7 +487,20 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4.5s ease-in-out infinite;
     }
 
     .btn-primary:active,
@@ -375,24 +511,24 @@
     .btn-primary {
       color: #ffffff;
       background: linear-gradient(135deg, #2563eb, var(--neon-violet));
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.42);
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
     }
 
     .btn-secondary {
       color: var(--ice-glow);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
     .btn-secondary:hover {
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(56, 189, 248, 0.2);
     }
 
-    /* Поиск и подфильтры в правилах */
+    /* Поиск и подфильтры */
     .search-box {
       position: relative;
       margin-bottom: 10px;
@@ -402,8 +538,8 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 13px;
-      border: 1px solid rgba(148, 163, 255, 0.2);
-      background: rgba(9, 10, 22, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.22);
+      background: rgba(9, 10, 22, 0.92);
       color: var(--text-main);
       font-family: inherit;
       font-size: 14px;
@@ -418,8 +554,8 @@
     .input-field:focus {
       border-color: var(--neon-violet);
       box-shadow:
-        -5px 0 16px -6px rgba(56, 189, 248, 0.45),
-        5px 0 16px -6px rgba(168, 85, 247, 0.5);
+        -6px 0 18px -6px rgba(56, 189, 248, 0.5),
+        6px 0 18px -6px rgba(168, 85, 247, 0.55);
     }
 
     .sub-tabs {
@@ -430,8 +566,8 @@
     }
 
     .sub-tab {
-      border: 1px solid rgba(148, 163, 255, 0.15);
-      background: rgba(13, 14, 30, 0.85);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+      background: rgba(13, 14, 30, 0.88);
       color: var(--text-muted);
       padding: 8px 4px;
       border-radius: 10px;
@@ -444,9 +580,9 @@
 
     .sub-tab.active {
       color: #ffffff;
-      background: rgba(99, 102, 241, 0.32);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.36));
       border-color: var(--neon-blue);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
     }
 
     .sec-head {
@@ -464,7 +600,8 @@
       border-radius: 7px;
       color: var(--neon-blue);
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
     }
 
     .sec-title {
@@ -489,7 +626,7 @@
       border-radius: 7px;
       color: #d8b4fe;
       background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.36);
+      border: 1px solid rgba(168, 85, 247, 0.38);
       flex-shrink: 0;
     }
 
@@ -576,7 +713,7 @@
       font-weight: 700;
       color: var(--neon-blue);
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       flex-shrink: 0;
     }
 
@@ -593,8 +730,14 @@
       cursor: pointer;
       padding: 12px;
       border-radius: 13px;
-      background: rgba(9, 10, 22, 0.75);
-      border: 1px solid rgba(168, 85, 247, 0.3);
+      background: rgba(9, 10, 22, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .check-row:hover {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
     }
 
     .check-row input[type="checkbox"] {
@@ -647,8 +790,8 @@
       margin-top: 10px;
       padding: 11px;
       border-radius: 12px;
-      background: rgba(5, 6, 14, 0.85);
-      border: 1px dashed rgba(168, 85, 247, 0.35);
+      background: rgba(5, 6, 14, 0.88);
+      border: 1px dashed rgba(168, 85, 247, 0.4);
       font-size: 12px;
       line-height: 1.5;
       color: #d8def5;
@@ -660,68 +803,132 @@
       display: none !important;
     }
 
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Ключевые кадры анимаций */
+    @keyframes headerEntrance {
+      from { opacity: 0; transform: translateY(-18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes panelEnter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes cardCascade {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes beamSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
     }
 
     @keyframes titleShimmer {
       0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+      100% { background-position: 240% center; }
     }
 
-    @keyframes titleBreath {
-      0% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)); }
-      100% { filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55)); }
+    @keyframes titleGlowPulse {
+      0% {
+        filter:
+          drop-shadow(0 0 10px rgba(56, 189, 248, 0.45))
+          drop-shadow(0 0 22px rgba(168, 85, 247, 0.35));
+      }
+      100% {
+        filter:
+          drop-shadow(0 0 16px rgba(56, 189, 248, 0.75))
+          drop-shadow(0 0 32px rgba(168, 85, 247, 0.65));
+      }
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes haloPulse {
+      0% { opacity: 0.6; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes lineExpand {
+      0% { width: 54%; opacity: 0.65; }
+      100% { width: 84%; opacity: 1; }
     }
 
     @keyframes pillFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+      50% { transform: translateY(-2.5px); }
     }
 
-    @keyframes sideGlow {
-      0% { opacity: 0.55; }
-      100% { opacity: 1; }
+    @keyframes bgShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes starTwinkle {
+      0% { transform: rotate(45deg) scale(0.85); opacity: 0.7; }
+      100% { transform: rotate(45deg) scale(1.2); opacity: 1; }
+    }
+
+    @keyframes sideEnergy {
+      0% { opacity: 0.5; transform: scaleY(0.92); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes btnShine {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(38px, 38px); }
+    }
+
+    @keyframes ringSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     @keyframes driftBlue {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(55px, 45px) scale(1.12); }
+      100% { transform: translate(65px, 50px) scale(1.16); }
     }
 
     @keyframes driftViolet {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-60px, 50px) scale(1.15); }
+      100% { transform: translate(-65px, 55px) scale(1.18); }
     }
 
     @keyframes driftIndigo {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -45px) scale(1.1); }
+      100% { transform: translate(45px, -50px) scale(1.14); }
     }
   </style>
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="cosmic-ring"></div>
     <div class="aurora aurora-blue"></div>
     <div class="aurora aurora-violet"></div>
     <div class="aurora aurora-indigo"></div>
-    <canvas id="snowCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
   </div>
 
   <div class="app-shell">
     <header class="header-box">
+      <div class="header-beam"></div>
       <div class="ny-pill">
-        <span class="ny-dot"></span>
+        <span class="ny-star"></span>
         <span>С наступающим Новым годом!</span>
+        <span class="ny-star"></span>
       </div>
-      <h1 class="brand-title">ASTRAL DREAM</h1>
-      <p class="brand-sub">Полу-ванильный SMP-проект • Главный администратор: NODEAD</p>
+
+      <div class="title-stage">
+        <div class="title-halo"></div>
+        <h1 class="brand-title">ASTRAL DREAM</h1>
+        <div class="title-underline"></div>
+      </div>
+
+      <p class="brand-sub">Полу-ванильный SMP-проект • Главный администратор: <span>NODEAD</span></p>
     </header>
 
     <nav class="main-tabs" aria-label="Разделы приложения">
@@ -1066,8 +1273,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060611');
-      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060611');
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#050510');
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#050510');
     }
 
     function haptic(style = 'light') {
@@ -1108,7 +1315,6 @@
     // Фильтры и поиск внутри правил
     const subTabs = document.querySelectorAll('.sub-tab');
     const ruleSections = document.querySelectorAll('.rule-section');
-    const ruleItems = document.querySelectorAll('.rule-item');
     const ruleSearch = document.getElementById('ruleSearch');
     const rulesEmpty = document.getElementById('rulesEmpty');
     let activeSub = 'all';
@@ -1236,7 +1442,7 @@
         tg.sendData(payload);
       } else {
         haptic('medium');
-        showStatus('success', 'Анкета сформирована! Если бот открыт через кнопку меню Web App, данные уйдут напрямую в бота — или скопируйте текст ниже.');
+        showStatus('success', 'Анкета сформирована! Откройте Mini App через кнопку меню в боте, чтобы отправить напрямую — или скопируйте текст ниже.');
       }
     });
 
@@ -1250,32 +1456,46 @@
       }
     });
 
-    // Зацикленный мягкий снегопад на Canvas
-    const canvas = document.getElementById('snowCanvas');
+    // Зацикленный снегопад + восходящие неоновые искры
+    const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
     let flakes = [];
+    let sparks = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 16000));
-      flakes = Array.from({ length: count }, () => ({
+      const area = canvas.width * canvas.height;
+      const snowCount = Math.min(60, Math.floor(area / 14500));
+      const sparkCount = Math.min(26, Math.floor(area / 32000));
+
+      flakes = Array.from({ length: snowCount }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1.1 + Math.random() * 2.2,
-        vy: 0.35 + Math.random() * 0.85,
+        r: 1.0 + Math.random() * 2.2,
+        vy: 0.35 + Math.random() * 0.9,
         vx: -0.25 + Math.random() * 0.5,
         phase: Math.random() * Math.PI * 2,
-        tint: Math.random() > 0.5 ? '186, 230, 253' : '216, 180, 254'
+        tint: Math.random() > 0.45 ? '186, 230, 253' : '216, 180, 254'
+      }));
+
+      sparks = Array.from({ length: sparkCount }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.2 + Math.random() * 1.8,
+        vy: -(0.25 + Math.random() * 0.65),
+        phase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.5 ? '56, 189, 248' : '168, 85, 247'
       }));
     }
 
-    function drawSnow() {
+    function animateFx() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       for (const f of flakes) {
-        f.phase += 0.015;
+        f.phase += 0.016;
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * 0.25;
+        f.x += f.vx + Math.sin(f.phase) * 0.28;
 
         if (f.y > canvas.height + 6) {
           f.y = -6;
@@ -1286,15 +1506,36 @@
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${f.tint}, 0.68)`;
+        ctx.fillStyle = `rgba(${f.tint}, 0.72)`;
         ctx.fill();
       }
-      requestAnimationFrame(drawSnow);
+
+      for (const s of sparks) {
+        s.phase += 0.03;
+        s.y += s.vy;
+        s.x += Math.cos(s.phase) * 0.35;
+
+        if (s.y < -8) {
+          s.y = canvas.height + 8;
+          s.x = Math.random() * canvas.width;
+        }
+
+        const alpha = 0.25 + (Math.sin(s.phase * 1.5) + 1) * 0.32;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(2)})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = `rgba(${s.color}, 0.8)`;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(animateFx);
     }
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas, { passive: true });
-    drawSnow();
+    animateFx();
   </script>
 </body>
 </html>
